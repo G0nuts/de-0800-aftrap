@@ -20,6 +20,8 @@ interface SettingsDrawerProps {
   onChangeLength: (length: BriefingLength) => void;
   onChangeVoice: (voiceURI: string) => void;
   onToggleJingles: (enabled: boolean) => void;
+  onToggleMusicBed: (enabled: boolean) => void;
+  onTogglePodcastRoundup: (enabled: boolean) => void;
   onSelectArchive: (editionId: string) => void;
   onResetDefaults: () => void;
 }
@@ -36,6 +38,8 @@ export function SettingsDrawer({
   onChangeLength,
   onChangeVoice,
   onToggleJingles,
+  onToggleMusicBed,
+  onTogglePodcastRoundup,
   onSelectArchive,
   onResetDefaults,
 }: SettingsDrawerProps) {
@@ -198,6 +202,43 @@ export function SettingsDrawer({
                 type="checkbox"
                 checked={preferences.jinglesEnabled}
                 onChange={(e) => onToggleJingles(e.target.checked)}
+                style={{ width: 18, height: 18, accentColor: 'var(--brand-green)' }}
+              />
+            </label>
+
+            <label className="toggle-row" htmlFor="check-music-bed">
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                  Zacht muziekbedje onder de stem
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                  Rustig ochtendbedje dat automatisch zachter wordt tijdens het spreken
+                </div>
+              </div>
+              <input
+                id="check-music-bed"
+                type="checkbox"
+                checked={preferences.musicBedEnabled}
+                onChange={(e) => onToggleMusicBed(e.target.checked)}
+                style={{ width: 18, height: 18, accentColor: 'var(--brand-green)' }}
+              />
+            </label>
+
+            <label className="toggle-row" htmlFor="check-podcast-roundup">
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                  Podcast-overzicht in het journaal
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                  Neem kort mee wat NOS, AD, Kick-off, Ajax Life &amp; Pantelic vandaag
+                  bespreken
+                </div>
+              </div>
+              <input
+                id="check-podcast-roundup"
+                type="checkbox"
+                checked={preferences.includePodcastRoundup}
+                onChange={(e) => onTogglePodcastRoundup(e.target.checked)}
                 style={{ width: 18, height: 18, accentColor: 'var(--brand-green)' }}
               />
             </label>

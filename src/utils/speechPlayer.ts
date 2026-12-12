@@ -21,11 +21,23 @@ export interface SpeechControllerCallbacks {
 
 const WORDS_PER_MINUTE_1X = 145;
 
+// Warm morning chord progression (Cmaj7 -> Fmaj7 -> Am9 -> G6)
+const BED_CHORDS_HZ: number[][] = [
+  [130.81, 196.0, 246.94, 293.66],
+  [87.31, 130.81, 164.81, 220.0],
+  [110.0, 164.81, 196.0, 246.94],
+  [98.0, 146.83, 185.0, 246.94],
+];
+
+const BED_SPEECH_GAIN = 0.015;
+const BED_TRANSITION_GAIN = 0.042;
+
 export class BriefingSpeechController {
   private segments: ScriptSegment[] = [];
   private rate = 1;
   private voiceURI = '';
   private jinglesEnabled = true;
+  private musicBedEnabled = true;
 
   private state: SpeechPlayState = 'idle';
   private currentIndex = 0;
@@ -33,6 +45,14 @@ export class BriefingSpeechController {
   private callbacks: SpeechControllerCallbacks;
 
   private audioCtx: AudioContext | null = null;
+  private bedMasterGain: GainNode | null = null;
+  private bedFilter: BiquadFilterNode | null = null;
+  private bedOscillators: OscillatorNode[] = [];
+  private bedChordTimer: number | null = null;
+  private bedDuckTimer: number | null = null;
+  private bedChordStep = 0;
+  private bedRunning = false;
+
   private fallbackTimer: number | null = null;
   private keepAliveTimer: number | null = null;
   private segmentDurationMs = 4000;
@@ -58,7 +78,10 @@ export class BriefingSpeechController {
       return;
     }
     this.voicesBound = true;
-    window.speechSynthesis.addEventListener?.('voiceschanged', this.handleVoicesChanged);
+    window.speechSynthesis.addEventListener?.(
+      'voiceschanged',
+      this.handleVoicesChanged
+    );
   }
 
   private handleVoicesChanged = (): void => {
@@ -80,8 +103,9 @@ export class BriefingSpeechController {
     const usable = dutchVoices.length > 0 ? dutchVoices : allVoices;
     this.voices = usable;
 
-    // Prefer Dutch voices first; if zero voices exist (e.g. headless browser), stay in visual fallback
-    this.setMode(dutchVoices.length > 0 || allVoices.length > 0 ? 'tts' : 'visual-fallback');
+    this.setMode(
+      dutchVoices.length > 0 || allVoices.length > 0 ? 'tts' : 'visual-fallback'
+    );
 
     const mapped: VoiceOption[] = dutchVoices.map((v) => ({
       voiceURI: v.voiceURI,
@@ -96,10 +120,8 @@ export class BriefingSpeechController {
   private setMode(nextMode: SpeechEngineMode): void {
     if (this.mode !== nextMode) {
       this.mode = nextMode;
-      this.callbacks.onModeChange(nextMode);
-    } else {
-      this.callbacks.onModeChange(nextMode);
     }
+    this.callbacks.onModeChange(nextMode);
   }
 
   public setSegments(segments: ScriptSegment[]): void {
@@ -132,6 +154,16 @@ export class BriefingSpeechController {
 
   public setJinglesEnabled(enabled: boolean): void {
     this.jinglesEnabled = enabled;
+  }
+
+  public setMusicBedEnabled(enabled: boolean): void {
+    if (this.musicBedEnabled === enabled) return;
+    this.musicBedEnabled = enabled;
+    if (!enabled) {
+      this.stopMusicBed();
+    } else if (this.state === 'playing') {
+      this.startOrDuckMusicBed('speech');
+    }
   }
 
   public getMode(): SpeechEngineMode {
@@ -174,17 +206,38 @@ export class BriefingSpeechController {
     const segment = this.segments[bounded];
     if (!segment) return;
 
-    if (
-      withJingle &&
-      this.jinglesEnabled &&
-      (segment.kind === 'intro' || segment.kind === 'chapter-intro')
-    ) {
+    const isTransitionSegment =
+      segment.kind === 'intro' ||
+      segment.kind === 'chapter-intro' ||
+      segment.kind === 'podcast-intro';
+
+    if (withJingle && this.jinglesEnabled && isTransitionSegment) {
       this.playStudioJingle(segment.kind === 'intro' ? 'intro' : 'chapter');
+    }
+
+    if (this.musicBedEnabled) {
+      if (isTransitionSegment && withJingle) {
+        this.startOrDuckMusicBed('transition');
+        if (this.bedDuckTimer !== null) {
+          window.clearTimeout(this.bedDuckTimer);
+        }
+        this.bedDuckTimer = window.setTimeout(() => {
+          if (token === this.runToken && this.state === 'playing' && this.musicBedEnabled) {
+            this.duckMusicBed('speech');
+          }
+        }, 700);
+      } else {
+        this.startOrDuckMusicBed('speech');
+      }
     }
 
     this.refreshVoices();
 
-    if (this.mode === 'tts' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (
+      this.mode === 'tts' &&
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window
+    ) {
       this.startTtsSegment(segment, token);
     } else {
       this.startFallbackSegment(segment, token);
@@ -214,13 +267,15 @@ export class BriefingSpeechController {
       this.segmentDurationMs = estimatedMs;
       this.lastTickMs = Date.now();
 
-      // Smooth progress ticker alongside native TTS + Chrome 15s keep-alive
       this.fallbackTimer = window.setInterval(() => {
         if (token !== this.runToken || this.state !== 'playing') return;
         const now = Date.now();
         this.segmentElapsedMs += now - this.lastTickMs;
         this.lastTickMs = now;
-        const pct = Math.min(0.95, this.segmentElapsedMs / Math.max(1000, this.segmentDurationMs));
+        const pct = Math.min(
+          0.95,
+          this.segmentElapsedMs / Math.max(1000, this.segmentDurationMs)
+        );
         this.callbacks.onProgressChange(pct);
       }, 250);
 
@@ -239,7 +294,6 @@ export class BriefingSpeechController {
 
       utterance.onerror = () => {
         if (token !== this.runToken) return;
-        // Fall back smoothly to visual timer mode if browser TTS fails mid-playback
         this.clearTimers();
         this.setMode('visual-fallback');
         this.startFallbackSegment(segment, token);
@@ -279,6 +333,7 @@ export class BriefingSpeechController {
     if (this.currentIndex + 1 < this.segments.length) {
       this.playSegment(this.currentIndex + 1, true);
     } else {
+      this.stopMusicBed();
       this.state = 'idle';
       this.currentIndex = 0;
       this.callbacks.onProgressChange(1);
@@ -291,6 +346,7 @@ export class BriefingSpeechController {
     if (this.state !== 'playing') return;
     this.state = 'paused';
     this.clearTimers();
+    this.stopMusicBed();
     if (
       this.mode === 'tts' &&
       typeof window !== 'undefined' &&
@@ -309,6 +365,10 @@ export class BriefingSpeechController {
     if (this.state !== 'paused') return;
     this.state = 'playing';
     this.callbacks.onStateChange('playing');
+
+    if (this.musicBedEnabled) {
+      this.startOrDuckMusicBed('speech');
+    }
 
     const token = this.runToken;
     const segment = this.segments[this.currentIndex];
@@ -351,6 +411,7 @@ export class BriefingSpeechController {
     this.runToken += 1;
     this.clearTimers();
     this.cancelNativeSpeech();
+    this.stopMusicBed();
     this.state = 'idle';
     this.segmentElapsedMs = 0;
     this.callbacks.onProgressChange(0);
@@ -383,6 +444,10 @@ export class BriefingSpeechController {
       window.clearInterval(this.keepAliveTimer);
       this.keepAliveTimer = null;
     }
+    if (this.bedDuckTimer !== null) {
+      window.clearTimeout(this.bedDuckTimer);
+      this.bedDuckTimer = null;
+    }
   }
 
   private cancelNativeSpeech(): void {
@@ -395,23 +460,156 @@ export class BriefingSpeechController {
     }
   }
 
-  public playStudioJingle(kind: 'intro' | 'chapter'): void {
-    if (typeof window === 'undefined') return;
+  private ensureAudioContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null;
     const AudioContextClass =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
-    if (!AudioContextClass) return;
+    if (!AudioContextClass) return null;
+
+    if (!this.audioCtx) {
+      this.audioCtx = new AudioContextClass();
+    }
+    if (this.audioCtx.state === 'suspended') {
+      void this.audioCtx.resume().catch(() => {});
+    }
+    return this.audioCtx;
+  }
+
+  private startOrDuckMusicBed(level: 'speech' | 'transition'): void {
+    try {
+      const ctx = this.ensureAudioContext();
+      if (!ctx) return;
+
+      if (!this.bedRunning) {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, ctx.currentTime);
+        filter.Q.setValueAtTime(0.7, ctx.currentTime);
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+        filter.connect(master);
+        master.connect(ctx.destination);
+
+        const initialChord = BED_CHORDS_HZ[this.bedChordStep % BED_CHORDS_HZ.length];
+        const oscs: OscillatorNode[] = initialChord.map((freq, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          const voiceGain = ctx.createGain();
+          voiceGain.gain.setValueAtTime(idx === 0 ? 0.36 : 0.21, ctx.currentTime);
+          osc.connect(voiceGain);
+          voiceGain.connect(filter);
+          osc.start(ctx.currentTime);
+          return osc;
+        });
+
+        this.bedFilter = filter;
+        this.bedMasterGain = master;
+        this.bedOscillators = oscs;
+        this.bedRunning = true;
+
+        this.bedChordTimer = window.setInterval(() => {
+          if (!this.bedRunning || !this.audioCtx) return;
+          this.bedChordStep = (this.bedChordStep + 1) % BED_CHORDS_HZ.length;
+          const chord = BED_CHORDS_HZ[this.bedChordStep];
+          const now = this.audioCtx.currentTime;
+          this.bedOscillators.forEach((osc, i) => {
+            const targetFreq = chord[i] ?? chord[0];
+            try {
+              osc.frequency.setTargetAtTime(targetFreq, now, 0.35);
+            } catch {
+              // Ignore frequency ramp failure
+            }
+          });
+        }, 3600);
+      }
+
+      this.duckMusicBed(level);
+    } catch {
+      // Never block speech playback if Web Audio fails
+    }
+  }
+
+  private duckMusicBed(level: 'speech' | 'transition'): void {
+    try {
+      if (!this.bedRunning || !this.audioCtx || !this.bedMasterGain) return;
+      const target = level === 'transition' ? BED_TRANSITION_GAIN : BED_SPEECH_GAIN;
+      const now = this.audioCtx.currentTime;
+      this.bedMasterGain.gain.cancelScheduledValues(now);
+      this.bedMasterGain.gain.setValueAtTime(
+        Math.max(0.0001, this.bedMasterGain.gain.value),
+        now
+      );
+      this.bedMasterGain.gain.linearRampToValueAtTime(target, now + 0.32);
+    } catch {
+      // Ignore gain ramp errors
+    }
+  }
+
+  private stopMusicBed(): void {
+    if (this.bedChordTimer !== null) {
+      window.clearInterval(this.bedChordTimer);
+      this.bedChordTimer = null;
+    }
+    if (this.bedDuckTimer !== null) {
+      window.clearTimeout(this.bedDuckTimer);
+      this.bedDuckTimer = null;
+    }
+
+    const oscs = this.bedOscillators;
+    const master = this.bedMasterGain;
+    const filter = this.bedFilter;
+
+    this.bedOscillators = [];
+    this.bedMasterGain = null;
+    this.bedFilter = null;
+    this.bedRunning = false;
+
+    if (!this.audioCtx || (!master && oscs.length === 0)) return;
 
     try {
-      if (!this.audioCtx) {
-        this.audioCtx = new AudioContextClass();
-      }
-      if (this.audioCtx.state === 'suspended') {
-        void this.audioCtx.resume();
-      }
-
       const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+      if (master) {
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+        master.gain.linearRampToValueAtTime(0.0001, now + 0.24);
+      }
+      window.setTimeout(() => {
+        for (const osc of oscs) {
+          try {
+            osc.stop();
+            osc.disconnect();
+          } catch {
+            // Ignore cleanup errors
+          }
+        }
+        try {
+          filter?.disconnect();
+          master?.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+      }, 280);
+    } catch {
+      for (const osc of oscs) {
+        try {
+          osc.stop();
+        } catch {
+          // Ignore
+        }
+      }
+    }
+  }
+
+  public playStudioJingle(kind: 'intro' | 'chapter'): void {
+    try {
+      const ctx = this.ensureAudioContext();
+      if (!ctx) return;
       const now = ctx.currentTime;
       const notes =
         kind === 'intro' ? [523.25, 659.25, 783.99] : [440, 587.33];

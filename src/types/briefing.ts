@@ -70,10 +70,19 @@ export interface ArchiveIndexEntry {
 
 export interface ScriptSegment {
   id: string;
-  kind: 'intro' | 'chapter-intro' | 'news-item' | 'outro';
+  kind:
+    | 'intro'
+    | 'chapter-intro'
+    | 'news-item'
+    | 'podcast-intro'
+    | 'podcast-highlight'
+    | 'outro';
   topicId?: TopicId;
   topicLabel?: string;
   newsItem?: NewsItem;
+  podcastEpisode?: PodcastEpisode;
+  isLeadStory?: boolean;
+  heatReasons?: string[];
   headline?: string;
   spokenText: string;
   wordCount: number;
@@ -90,6 +99,10 @@ export interface TopicChapter {
 export interface BuiltScript {
   segments: ScriptSegment[];
   chapters: TopicChapter[];
+  openingTeaser: string;
+  podcastChapterStartIndex: number | null;
+  podcastHighlights: ScriptSegment[];
+  usedSourceNames: string[];
   totalWords: number;
   estimatedSecondsAt1x: number;
   includedNewsCount: number;
@@ -102,6 +115,8 @@ export interface UserPreferences {
   playbackRate: number;
   voiceURI: string;
   jinglesEnabled: boolean;
+  musicBedEnabled: boolean;
+  includePodcastRoundup: boolean;
   browserReminderEnabled: boolean;
   lastNotifiedEditionId: string;
 }

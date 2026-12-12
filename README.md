@@ -16,11 +16,15 @@ Elke ochtend om **08:00 Nederlandse tijd** een fris, overzichtelijk voetbaljourn
   - *Podcasts (direct afspeelbare audio):* NOS Voetbalpodcast, AD Voetbalpodcast, Kick-off (De Telegraaf), Ajax Life Podcast en Pantelic Podcast
 - **Volledig interactief & responsief:**
   - Licht & fris ochtendkrant-ontwerp voor laptop, tablet en smartphone
-  - Voorleesstand in de browser (Nederlandse stem + radio-jingles tussen rubrieken) én automatische *Meelees-modus* als het apparaat geen spreekstem heeft
+  - Vlotte radiostijl met een kort voorproefje in de opening, automatische hoofdpunt-selectie (hitte-score), uitgesproken afkortingen en een bron-aftiteling
+  - Voorleesstand in de browser (Nederlandse stem + radio-jingles tussen rubrieken + zacht ochtend-muziekbedje met automatische ducking) én automatische *Meelees-modus* als het apparaat geen spreekstem heeft
+  - Rubriek **Wat bespreken de podcasts vandaag?** direct in het journaal met een springknop naar de echte MP3-aflevering
   - Vaste audiospeler onderaan met snelheidsregelaar (`0.8×` tot `1.5×`), 15 seconden terug/vooruit en live meelezend draaiboek
   - Knop **Ververs live nieuws** via `/api/briefing`
   - **08:00 Wekker:** dagelijkse `.ics` agenda-herinnering + optionele browsermelding
   - **7-dagen archief** zonder database (opgeslagen als lichte statische JSON-bestanden in `public/editions/`)
+
+> *Radiovormgeving, hitte-selectie, muziekbedje met ducking en bronvermelding zijn mede geïnspireerd op [`jeroenwollaars/gisteren-gehoord`](https://github.com/jeroenwollaars/gisteren-gehoord) (MIT-licentie).*
 
 ## Hoe werkt de automatische 08:00-update zonder database?
 

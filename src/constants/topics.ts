@@ -13,6 +13,7 @@ export interface TopicMeta {
   id: TopicId;
   label: string;
   shortLabel: string;
+  shortLead: string;
   spokenLead: string;
   emptyNotice: string;
   badgeBg: string;
@@ -25,7 +26,8 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'ajax',
     label: 'Ajax',
     shortLabel: 'Ajax',
-    spokenLead: 'We kijken als eerste naar het nieuws rond Ajax.',
+    shortLead: 'het nieuws rond Ajax',
+    spokenLead: 'We kijken naar het nieuws rond Ajax.',
     emptyNotice: 'Over Ajax waren er het afgelopen etmaal geen grote nieuwe meldingen.',
     badgeBg: '#FDECEC',
     badgeText: '#9F1239',
@@ -35,7 +37,8 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'nederlands-voetbal',
     label: 'Nederlands voetbal',
     shortLabel: 'NL Voetbal',
-    spokenLead: 'Door naar het overige Nederlandse voetbal.',
+    shortLead: 'het Nederlandse voetbal',
+    spokenLead: 'Door naar het Nederlandse voetbal.',
     emptyNotice: 'In het Nederlandse clubvoetbal bleef het relatief rustig.',
     badgeBg: '#E7F3EC',
     badgeText: '#145335',
@@ -45,7 +48,8 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'champions-league',
     label: 'Champions League',
     shortLabel: 'Champions League',
-    spokenLead: 'Dan het nieuws uit de Champions League.',
+    shortLead: 'de Champions League',
+    spokenLead: 'Dan de Champions League.',
     emptyNotice: 'Over de Champions League verschenen vandaag weinig nieuwe berichten.',
     badgeBg: '#E9EFFC',
     badgeText: '#1E3A8A',
@@ -55,6 +59,7 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'europa-league',
     label: 'Europa League',
     shortLabel: 'Europa League',
+    shortLead: 'de Europa League',
     spokenLead: 'Verder met de Europa League.',
     emptyNotice: 'Over de Europa League was er vandaag weinig aanvullend nieuws.',
     badgeBg: '#FFF2E5',
@@ -65,7 +70,8 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'conference-league',
     label: 'Conference League',
     shortLabel: 'Conference League',
-    spokenLead: 'We schakelen over naar de Conference League.',
+    shortLead: 'de Conference League',
+    spokenLead: 'Door naar de Conference League.',
     emptyNotice: 'In de Conference League waren er vandaag geen nieuwe meldingen.',
     badgeBg: '#E7F6F2',
     badgeText: '#0F5247',
@@ -75,7 +81,8 @@ export const TOPIC_META: Record<TopicId, TopicMeta> = {
     id: 'nederlands-elftal',
     label: 'Nederlands elftal',
     shortLabel: 'Oranje',
-    spokenLead: 'Tot slot het laatste nieuws rond het Nederlands elftal.',
+    shortLead: 'het Nederlands elftal',
+    spokenLead: 'Het nieuws rond het Nederlands elftal.',
     emptyNotice: 'Rondom Oranje waren er het afgelopen etmaal geen opvallende berichten.',
     badgeBg: '#FFF0E0',
     badgeText: '#B4410A',
@@ -123,6 +130,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   playbackRate: 1,
   voiceURI: '',
   jinglesEnabled: true,
+  musicBedEnabled: true,
+  includePodcastRoundup: true,
   browserReminderEnabled: false,
   lastNotifiedEditionId: '',
 };

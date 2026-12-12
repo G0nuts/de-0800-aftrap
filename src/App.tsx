@@ -84,12 +84,14 @@ export function App() {
         topicOrder: preferences.topicOrder,
         enabledTopics: preferences.enabledTopics,
         briefingLength: preferences.briefingLength,
+        includePodcastRoundup: preferences.includePodcastRoundup,
       }),
     [
       edition,
       preferences.topicOrder,
       preferences.enabledTopics,
       preferences.briefingLength,
+      preferences.includePodcastRoundup,
     ]
   );
 
@@ -209,7 +211,7 @@ export function App() {
     speechControllerRef.current?.setSegments(builtScript.segments);
   }, [builtScript.segments]);
 
-  // Sync playback rate, voice, and jingles independently without interrupting playback
+  // Sync playback rate, voice, jingles, and music bed independently without interrupting playback
   useEffect(() => {
     speechControllerRef.current?.setRate(preferences.playbackRate);
     if (audioRef.current) {
@@ -224,6 +226,10 @@ export function App() {
   useEffect(() => {
     speechControllerRef.current?.setJinglesEnabled(preferences.jinglesEnabled);
   }, [preferences.jinglesEnabled]);
+
+  useEffect(() => {
+    speechControllerRef.current?.setMusicBedEnabled(preferences.musicBedEnabled);
+  }, [preferences.musicBedEnabled]);
 
   // Countdown & local 08:00 browser reminder watcher
   useEffect(() => {
@@ -593,12 +599,21 @@ export function App() {
             <TranscriptChapters
               chapters={builtScript.chapters}
               segments={builtScript.segments}
+              openingTeaser={builtScript.openingTeaser}
+              podcastHighlights={builtScript.podcastHighlights}
+              podcastChapterStartIndex={builtScript.podcastChapterStartIndex}
+              usedSourceNames={builtScript.usedSourceNames}
               selectedTopic={effectiveSelectedTopic}
               activeSegmentIndex={activeSegmentIndex}
               isBriefingActive={
                 playerMode === 'briefing' && speechState !== 'idle'
               }
+              activePodcastId={activePodcast?.id ?? null}
+              isPodcastPlaying={
+                playerMode === 'podcast' && podcastPlaying
+              }
               onPlayFromSegment={handlePlayFromSegment}
+              onPlayPodcastEpisode={handlePlayPodcastEpisode}
             />
 
             <PodcastShelf
@@ -625,6 +640,7 @@ export function App() {
         activeSegmentIndex={activeSegmentIndex}
         segmentProgress={segmentProgress}
         jinglesEnabled={preferences.jinglesEnabled}
+        musicBedEnabled={preferences.musicBedEnabled}
         onToggleBriefing={toggleBriefingPlayback}
         onPrevSegment={() => {
           pausePodcastAudio();
@@ -640,6 +656,12 @@ export function App() {
           setPreferences((prev) => ({
             ...prev,
             jinglesEnabled: !prev.jinglesEnabled,
+          }))
+        }
+        onToggleMusicBed={() =>
+          setPreferences((prev) => ({
+            ...prev,
+            musicBedEnabled: !prev.musicBedEnabled,
           }))
         }
         activePodcast={activePodcast}
@@ -676,6 +698,12 @@ export function App() {
         }
         onToggleJingles={(jinglesEnabled) =>
           setPreferences((prev) => ({ ...prev, jinglesEnabled }))
+        }
+        onToggleMusicBed={(musicBedEnabled) =>
+          setPreferences((prev) => ({ ...prev, musicBedEnabled }))
+        }
+        onTogglePodcastRoundup={(includePodcastRoundup) =>
+          setPreferences((prev) => ({ ...prev, includePodcastRoundup }))
         }
         onSelectArchive={handleSelectArchive}
         onResetDefaults={handleResetDefaults}

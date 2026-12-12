@@ -65,6 +65,14 @@ export function loadPreferences(): UserPreferences {
         typeof parsed.jinglesEnabled === 'boolean'
           ? parsed.jinglesEnabled
           : DEFAULT_PREFERENCES.jinglesEnabled,
+      musicBedEnabled:
+        typeof parsed.musicBedEnabled === 'boolean'
+          ? parsed.musicBedEnabled
+          : DEFAULT_PREFERENCES.musicBedEnabled,
+      includePodcastRoundup:
+        typeof parsed.includePodcastRoundup === 'boolean'
+          ? parsed.includePodcastRoundup
+          : DEFAULT_PREFERENCES.includePodcastRoundup,
       browserReminderEnabled:
         typeof parsed.browserReminderEnabled === 'boolean'
           ? parsed.browserReminderEnabled

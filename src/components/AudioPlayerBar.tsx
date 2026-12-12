@@ -1,6 +1,7 @@
 import {
   ExternalLink,
   Loader2,
+  Music,
   Pause,
   Play,
   RotateCcw,
@@ -27,10 +28,12 @@ interface AudioPlayerBarProps {
   activeSegmentIndex: number;
   segmentProgress: number;
   jinglesEnabled: boolean;
+  musicBedEnabled: boolean;
   onToggleBriefing: () => void;
   onPrevSegment: () => void;
   onNextSegment: () => void;
   onToggleJingles: () => void;
+  onToggleMusicBed: () => void;
   // Podcast state
   activePodcast: PodcastEpisode | null;
   podcastPlaying: boolean;
@@ -55,10 +58,12 @@ export function AudioPlayerBar({
   activeSegmentIndex,
   segmentProgress,
   jinglesEnabled,
+  musicBedEnabled,
   onToggleBriefing,
   onPrevSegment,
   onNextSegment,
   onToggleJingles,
+  onToggleMusicBed,
   activePodcast,
   podcastPlaying,
   podcastBuffering,
@@ -286,26 +291,46 @@ export function AudioPlayerBar({
 
           <div className="player-aux-row">
             {isBriefing ? (
-              <button
-                id="btn-player-jingles"
-                type="button"
-                className="speed-btn"
-                onClick={onToggleJingles}
-                title={
-                  jinglesEnabled
-                    ? 'Studio-jingles uitschakelen'
-                    : 'Studio-jingles inschakelen'
-                }
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  {jinglesEnabled ? (
-                    <Volume2 size={13} aria-hidden="true" />
-                  ) : (
-                    <VolumeX size={13} aria-hidden="true" />
-                  )}
-                  Jingles {jinglesEnabled ? 'aan' : 'uit'}
-                </span>
-              </button>
+              <>
+                <button
+                  id="btn-player-music-bed"
+                  type="button"
+                  className={`speed-btn ${musicBedEnabled ? 'speed-btn--active' : ''}`}
+                  onClick={onToggleMusicBed}
+                  aria-pressed={musicBedEnabled}
+                  title={
+                    musicBedEnabled
+                      ? 'Zacht achtergrondbedje uitschakelen'
+                      : 'Zacht achtergrondbedje inschakelen'
+                  }
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    <Music size={13} aria-hidden="true" />
+                    Bedje {musicBedEnabled ? 'aan' : 'uit'}
+                  </span>
+                </button>
+
+                <button
+                  id="btn-player-jingles"
+                  type="button"
+                  className="speed-btn"
+                  onClick={onToggleJingles}
+                  title={
+                    jinglesEnabled
+                      ? 'Studio-jingles uitschakelen'
+                      : 'Studio-jingles inschakelen'
+                  }
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                    {jinglesEnabled ? (
+                      <Volume2 size={13} aria-hidden="true" />
+                    ) : (
+                      <VolumeX size={13} aria-hidden="true" />
+                    )}
+                    Jingles {jinglesEnabled ? 'aan' : 'uit'}
+                  </span>
+                </button>
+              </>
             ) : (
               <button
                 id="btn-player-to-briefing"
