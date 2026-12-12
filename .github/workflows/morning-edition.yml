@@ -1,0 +1,59 @@
+name: Bouw 08:00 Ochtendeditie
+
+on:
+  schedule:
+    # Draait om 06:50 UTC (07:50 CET wintertijd) en 05:50 UTC (07:50 CEST zomertijd)
+    - cron: '50 5 * * *'
+    - cron: '50 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-morning-edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controleer Nederlandse tijd (07:xx voor 08:00 editie)
+        id: timecheck
+        run: |
+          NL_HOUR=$(TZ="Europe/Amsterdam" date +%H)
+          echo "Huidig uur in Nederland: $NL_HOUR"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$NL_HOUR" = "07" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Haal code op
+        if: steps.timecheck.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Installeer Node.js 22
+        if: steps.timecheck.outputs.should_run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Installeer afhankelijkheden
+        if: steps.timecheck.outputs.should_run == 'true'
+        run: npm ci
+
+      - name: Verzamel nieuws en bouw 08:00 editie
+        if: steps.timecheck.outputs.should_run == 'true'
+        run: node scripts/build-edition.mjs
+
+      - name: Sla nieuwe ochtendeditie op in repository
+        if: steps.timecheck.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/editions
+          if ! git diff --cached --quiet; then
+            DATUM=$(TZ="Europe/Amsterdam" date +%Y-%m-%d)
+            git commit -m "chore(editie): ochtendeditie 08:00 voor $DATUM"
+            git push
+          else
+            echo "Geen wijzigingen in ochtendeditie."
+          fi

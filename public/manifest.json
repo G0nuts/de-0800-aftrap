@@ -1,0 +1,18 @@
+{
+  "name": "De 08:00 Aftrap",
+  "short_name": "08:00 Aftrap",
+  "description": "Elke ochtend om 08:00 het laatste voetbalnieuws en bekende Nederlandse voetbalpodcasts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#17603E",
+  "lang": "nl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
