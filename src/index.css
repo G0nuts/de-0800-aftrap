@@ -1441,14 +1441,139 @@ button {
   background: var(--brand-crimson);
 }
 
+/* Search & Mobile Archive Toolbar */
+.search-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 38px 0 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(23, 96, 62, 0.12);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear-btn:hover {
+  background: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.mobile-archive-wrap {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 0 12px;
+  height: 42px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Podcast Saved Progress & Completed Badge */
+.podcast-completed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-green-soft);
+  color: var(--brand-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.podcast-saved-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.podcast-saved-track {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.podcast-saved-fill {
+  height: 100%;
+  background: var(--brand-green);
+  border-radius: var(--radius-pill);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1023px) {
+  .header-inner {
+    gap: 14px;
+  }
+
   .brand-subtitle {
     display: none;
   }
 
   .brand-title {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
+  }
+
+  .archive-select-wrap {
+    padding: 0 10px;
+    height: 36px;
+  }
+
+  .archive-select {
+    font-size: 0.8rem;
+    max-width: 175px;
   }
 
   .hero-card {
@@ -1481,7 +1606,7 @@ button {
 
 @media (max-width: 767px) {
   .app-shell {
-    padding-bottom: 164px;
+    padding-bottom: 168px;
   }
 
   .container {
@@ -1494,6 +1619,16 @@ button {
 
   .archive-select-wrap {
     display: none;
+  }
+
+  .mobile-archive-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .mobile-archive-wrap .archive-select {
+    flex: 1;
+    max-width: none;
   }
 
   .btn-label-mobile-hide {
@@ -1543,6 +1678,27 @@ button {
 
   .player-inner {
     padding: 10px 14px;
+    gap: 8px 10px;
+  }
+
+  .player-eq {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .player-controls {
+    gap: 5px;
+  }
+
+  .player-main-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-controls .btn-icon {
+    width: 34px;
+    height: 34px;
   }
 
   .player-aux-row {

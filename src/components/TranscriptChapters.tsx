@@ -1,4 +1,5 @@
 import { ExternalLink, Headphones, Pause, Play, Sparkles, Volume2 } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { TOPIC_META } from '../constants/topics';
 import type {
   PodcastEpisode,
@@ -19,12 +20,15 @@ interface TranscriptChaptersProps {
   podcastChapterStartIndex: number | null;
   usedSourceNames: string[];
   selectedTopic: TopicId | 'all';
+  searchQuery: string;
   activeSegmentIndex: number;
   isBriefingActive: boolean;
+  autoScrollEnabled: boolean;
   activePodcastId: string | null;
   isPodcastPlaying: boolean;
   onPlayFromSegment: (segmentIndex: number) => void;
   onPlayPodcastEpisode: (episode: PodcastEpisode) => void;
+  onClearSearch: () => void;
 }
 
 export function TranscriptChapters({
@@ -35,29 +39,63 @@ export function TranscriptChapters({
   podcastChapterStartIndex,
   usedSourceNames,
   selectedTopic,
+  searchQuery,
   activeSegmentIndex,
   isBriefingActive,
+  autoScrollEnabled,
   activePodcastId,
   isPodcastPlaying,
   onPlayFromSegment,
   onPlayPodcastEpisode,
+  onClearSearch,
 }: TranscriptChaptersProps) {
-  const visibleChapters =
+  const activeRowRef = useRef<HTMLDivElement | null>(null);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const topicChapters =
     selectedTopic === 'all'
       ? chapters
       : chapters.filter((c) => c.topicId === selectedTopic);
 
-  const visiblePodcastHighlights =
-    selectedTopic === 'all'
-      ? podcastHighlights
-      : podcastHighlights.filter(
-          (seg) => seg.podcastEpisode?.topics.includes(selectedTopic)
-        );
+  const filteredChapters = topicChapters
+    .map((chapter) => {
+      const newsSegments = chapter.segments.filter((s) => {
+        if (s.kind !== 'news-item' || !s.newsItem) return false;
+        if (!normalizedQuery) return true;
+        const haystack =
+          `${s.newsItem.title} ${s.newsItem.summary} ${s.newsItem.sourceName} ${chapter.label}`.toLowerCase();
+        return haystack.includes(normalizedQuery);
+      });
+      return { chapter, newsSegments };
+    })
+    .filter(({ newsSegments }) => !normalizedQuery || newsSegments.length > 0);
+
+  const visiblePodcastHighlights = podcastHighlights.filter((seg) => {
+    const ep = seg.podcastEpisode;
+    if (!ep) return false;
+    if (selectedTopic !== 'all' && !ep.topics.includes(selectedTopic)) {
+      return false;
+    }
+    if (!normalizedQuery) return true;
+    const haystack = `${ep.title} ${ep.description} ${ep.showName}`.toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
 
   const segmentIndexMap = new Map<string, number>();
   segments.forEach((seg, idx) => segmentIndexMap.set(seg.id, idx));
 
   const isIntroPlaying = isBriefingActive && activeSegmentIndex === 0;
+
+  useEffect(() => {
+    if (!isBriefingActive || !autoScrollEnabled) return;
+    const node = activeRowRef.current;
+    if (!node) return;
+    node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [activeSegmentIndex, isBriefingActive, autoScrollEnabled]);
+
+  const totalVisibleMatches =
+    filteredChapters.reduce((sum, c) => sum + c.newsSegments.length, 0) +
+    visiblePodcastHighlights.length;
 
   return (
     <section aria-labelledby="draaiboek-heading">
@@ -66,12 +104,17 @@ export function TranscriptChapters({
           Draaiboek van het journaal
         </h2>
         <span className="section-meta">
-          Klik op een bericht om vanaf dat punt te luisteren
+          {normalizedQuery
+            ? `${totalVisibleMatches} ${
+                totalVisibleMatches === 1 ? 'treffer' : 'treffers'
+              } voor “${searchQuery.trim()}”`
+            : 'Klik op een bericht om vanaf dat punt te luisteren'}
         </span>
       </div>
 
-      {selectedTopic === 'all' && openingTeaser && (
+      {selectedTopic === 'all' && !normalizedQuery && openingTeaser && (
         <div
+          ref={isIntroPlaying ? activeRowRef : undefined}
           className={`intro-lead-card ${
             isIntroPlaying ? 'intro-lead-card--active' : ''
           }`}
@@ -92,18 +135,33 @@ export function TranscriptChapters({
         </div>
       )}
 
-      {visibleChapters.length === 0 ? (
+      {filteredChapters.length === 0 && visiblePodcastHighlights.length === 0 ? (
         <div className="empty-state">
-          Er zijn op dit moment geen actieve rubrieken geselecteerd. Open{' '}
-          <strong>Voorkeuren</strong> om rubrieken aan te zetten.
+          {normalizedQuery ? (
+            <>
+              <p style={{ margin: '0 0 10px' }}>
+                Geen berichten gevonden voor <strong>“{searchQuery.trim()}”</strong>.
+              </p>
+              <button
+                id="btn-clear-search-empty"
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClearSearch}
+              >
+                Wis zoekterm
+              </button>
+            </>
+          ) : (
+            <>
+              Er zijn op dit moment geen actieve rubrieken geselecteerd. Open{' '}
+              <strong>Voorkeuren</strong> om rubrieken aan te zetten.
+            </>
+          )}
         </div>
       ) : (
         <div className="chapters-stack">
-          {visibleChapters.map((chapter) => {
+          {filteredChapters.map(({ chapter, newsSegments }) => {
             const meta = TOPIC_META[chapter.topicId];
-            const newsSegments = chapter.segments.filter(
-              (s) => s.kind === 'news-item' && s.newsItem
-            );
 
             return (
               <article key={chapter.topicId} className="chapter-card">
@@ -151,6 +209,7 @@ export function TranscriptChapters({
                       return (
                         <div
                           key={seg.id}
+                          ref={isCurrent ? activeRowRef : undefined}
                           className={`news-row ${
                             isCurrent ? 'news-row--active' : ''
                           }`}
@@ -251,7 +310,7 @@ export function TranscriptChapters({
                     onClick={() => {
                       const firstSeg = visiblePodcastHighlights[0];
                       const targetIndex =
-                        selectedTopic === 'all'
+                        selectedTopic === 'all' && !normalizedQuery
                           ? podcastChapterStartIndex
                           : segmentIndexMap.get(firstSeg.id) ??
                             podcastChapterStartIndex;
@@ -279,6 +338,7 @@ export function TranscriptChapters({
                     return (
                       <div
                         key={seg.id}
+                        ref={isCurrent ? activeRowRef : undefined}
                         className={`news-row ${
                           isCurrent ? 'news-row--active' : ''
                         }`}

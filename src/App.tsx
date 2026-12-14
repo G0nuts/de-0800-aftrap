@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Calendar, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { Footer } from './components/Footer';
@@ -16,6 +16,7 @@ import type {
   BriefingLength,
   PlayerMode,
   PodcastEpisode,
+  PodcastProgressMap,
   TopicId,
   UserPreferences,
 } from './types/briefing';
@@ -32,8 +33,10 @@ import {
   type VoiceOption,
 } from './utils/speechPlayer';
 import {
+  loadPodcastProgress,
   loadPreferences,
   resetPreferencesStorage,
+  savePodcastProgress,
   savePreferences,
 } from './utils/storage';
 
@@ -44,8 +47,35 @@ interface ToastMessage {
   text: string;
 }
 
+async function copyTextReliable(text: string): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to execCommand fallback
+    }
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function App() {
   const [preferences, setPreferences] = useState<UserPreferences>(loadPreferences);
+  const [podcastProgress, setPodcastProgress] =
+    useState<PodcastProgressMap>(loadPodcastProgress);
   const [edition, setEdition] = useState<BriefingEdition | null>(null);
   const [archiveList, setArchiveList] = useState<ArchiveIndexEntry[]>([]);
   const [selectedEditionId, setSelectedEditionId] = useState<string>('');
@@ -55,6 +85,7 @@ export function App() {
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
   const [isReminderOpen, setIsReminderOpen] = useState<boolean>(false);
   const [countdown, setCountdown] = useState(() => getNext0800Status());
@@ -77,6 +108,8 @@ export function App() {
 
   const speechControllerRef = useRef<BriefingSpeechController | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pendingResumeTimeRef = useRef<number | null>(null);
+  const lastProgressSaveMsRef = useRef<number>(0);
 
   const builtScript = useMemo(
     () =>
@@ -100,6 +133,29 @@ export function App() {
     savePreferences(preferences);
   }, [preferences]);
 
+  // Persist local podcast progress
+  useEffect(() => {
+    savePodcastProgress(podcastProgress);
+  }, [podcastProgress]);
+
+  const recordEpisodeProgress = useCallback(
+    (episodeId: string, currentTime: number, duration: number, completed = false) => {
+      const safeDuration = Number.isFinite(duration) && duration > 0 ? duration : 0;
+      const isDone =
+        completed || (safeDuration > 60 && currentTime / safeDuration >= 0.92);
+      setPodcastProgress((prev) => ({
+        ...prev,
+        [episodeId]: {
+          currentTime: isDone ? 0 : Math.max(0, Math.floor(currentTime)),
+          duration: Math.floor(safeDuration),
+          completed: isDone || Boolean(prev[episodeId]?.completed),
+          updatedAt: Date.now(),
+        },
+      }));
+    },
+    []
+  );
+
   // Compute topic item counts from full edition for TopicStrip
   const topicCounts = useMemo(() => {
     const counts: Record<TopicId, number> = {
@@ -121,7 +177,7 @@ export function App() {
     return counts;
   }, [edition]);
 
-  // Initial load of daily 08:00 edition + archive index
+  // Initial load of daily 08:00 edition + archive index, with smart post-08:00 live upgrade
   useEffect(() => {
     let cancelled = false;
 
@@ -148,6 +204,28 @@ export function App() {
             setEdition(data);
             setSelectedEditionId(data.id);
             setLoadingInitial(false);
+
+            // If it's past 08:00 NL time and the static snapshot is still from an earlier day,
+            // seamlessly refresh in the background via /api/briefing so the user always gets today's news.
+            const nlClock = getAmsterdamClock();
+            if (nlClock.hour >= 8 && data.id < nlClock.dateId) {
+              try {
+                const liveRes = await fetch('/api/briefing', { cache: 'no-store' });
+                if (liveRes.ok) {
+                  const liveData = (await liveRes.json()) as BriefingEdition;
+                  if (!cancelled && Array.isArray(liveData.newsItems)) {
+                    setEdition(liveData);
+                    setSelectedEditionId(liveData.id);
+                    setToast({
+                      kind: 'info',
+                      text: `Ochtendeditie automatisch bijgewerkt naar vandaag (${liveData.dateDisplay}).`,
+                    });
+                  }
+                }
+              } catch {
+                // Keep static snapshot quietly if live refresh isn't reachable
+              }
+            }
             return;
           }
         }
@@ -367,9 +445,16 @@ export function App() {
         return;
       }
 
+      const saved = podcastProgress[episode.id];
+      const resumeAt =
+        saved && !saved.completed && saved.currentTime >= 10
+          ? saved.currentTime
+          : 0;
+      pendingResumeTimeRef.current = resumeAt > 0 ? resumeAt : null;
+
       setActivePodcast(episode);
-      setPodcastCurrentTime(0);
-      setPodcastDuration(episode.durationSeconds ?? 0);
+      setPodcastCurrentTime(resumeAt);
+      setPodcastDuration(saved?.duration || episode.durationSeconds || 0);
       setPodcastBuffering(true);
 
       audio.src = episode.audioUrl;
@@ -382,24 +467,44 @@ export function App() {
         );
       });
     },
-    [activePodcast?.id, preferences.playbackRate]
+    [activePodcast?.id, podcastProgress, preferences.playbackRate]
   );
 
-  const handleSeekPodcast = useCallback((timeSeconds: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = timeSeconds;
-    setPodcastCurrentTime(timeSeconds);
-  }, []);
+  const handleSeekPodcast = useCallback(
+    (timeSeconds: number) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.currentTime = timeSeconds;
+      setPodcastCurrentTime(timeSeconds);
+      if (activePodcast) {
+        recordEpisodeProgress(
+          activePodcast.id,
+          timeSeconds,
+          audio.duration || activePodcast.durationSeconds || 0
+        );
+      }
+    },
+    [activePodcast, recordEpisodeProgress]
+  );
 
-  const handleSkipPodcast = useCallback((deltaSeconds: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const maxTime = Number.isFinite(audio.duration) ? audio.duration : 36000;
-    const next = Math.max(0, Math.min(maxTime, audio.currentTime + deltaSeconds));
-    audio.currentTime = next;
-    setPodcastCurrentTime(next);
-  }, []);
+  const handleSkipPodcast = useCallback(
+    (deltaSeconds: number) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const maxTime = Number.isFinite(audio.duration) ? audio.duration : 36000;
+      const next = Math.max(0, Math.min(maxTime, audio.currentTime + deltaSeconds));
+      audio.currentTime = next;
+      setPodcastCurrentTime(next);
+      if (activePodcast) {
+        recordEpisodeProgress(
+          activePodcast.id,
+          next,
+          audio.duration || activePodcast.durationSeconds || 0
+        );
+      }
+    },
+    [activePodcast, recordEpisodeProgress]
+  );
 
   const handleRefreshLive = useCallback(async () => {
     setIsRefreshing(true);
@@ -442,6 +547,44 @@ export function App() {
       setIsRefreshing(false);
     }
   }, []);
+
+  const handleShareBriefing = useCallback(async () => {
+    if (!edition) return;
+    const lines: string[] = [
+      `⚽ De 08:00 Aftrap — ${edition.dateDisplay}`,
+      '',
+    ];
+
+    for (const chapter of builtScript.chapters) {
+      const firstTwo = chapter.segments
+        .filter((s) => s.kind === 'news-item' && s.newsItem)
+        .slice(0, 2);
+      if (firstTwo.length === 0) continue;
+      lines.push(`*${chapter.label}*`);
+      for (const seg of firstTwo) {
+        const item = seg.newsItem!;
+        lines.push(`• ${item.title} (${item.sourceName})`);
+      }
+      lines.push('');
+    }
+
+    if (typeof window !== 'undefined') {
+      lines.push(`Luister mee: ${window.location.origin}`);
+    }
+
+    const copied = await copyTextReliable(lines.join('\n').trim());
+    setToast(
+      copied
+        ? {
+            kind: 'success',
+            text: 'Ochtendoverzicht gekopieerd! Plak het direct in WhatsApp of e-mail.',
+          }
+        : {
+            kind: 'error',
+            text: 'Kopiëren naar het klembord lukte niet in deze browser.',
+          }
+    );
+  }, [edition, builtScript.chapters]);
 
   const handleSelectArchive = useCallback(
     async (editionId: string) => {
@@ -507,10 +650,12 @@ export function App() {
   const handleResetDefaults = useCallback(() => {
     const fresh = resetPreferencesStorage();
     setPreferences(fresh);
+    setPodcastProgress({});
     setSelectedTopic('all');
+    setSearchQuery('');
     setToast({
       kind: 'info',
-      text: 'Alle voorkeuren zijn teruggezet naar de standaardinstellingen.',
+      text: 'Alle voorkeuren en luisterposities zijn teruggezet naar de standaardinstellingen.',
     });
   }, []);
 
@@ -576,6 +721,7 @@ export function App() {
           isRefreshing={isRefreshing}
           onTogglePlayBriefing={toggleBriefingPlayback}
           onRefreshLive={handleRefreshLive}
+          onShareBriefing={handleShareBriefing}
           onChangeLength={(briefingLength: BriefingLength) =>
             setPreferences((prev) => ({ ...prev, briefingLength }))
           }
@@ -589,6 +735,54 @@ export function App() {
           totalCount={edition?.newsItems.length ?? 0}
           onSelectTopic={setSelectedTopic}
         />
+
+        <div className="search-toolbar">
+          <div className="search-input-wrap">
+            <Search size={16} className="search-icon" aria-hidden="true" />
+            <label htmlFor="input-search-query" className="sr-only">
+              Zoek op club, speler of trainer
+            </label>
+            <input
+              id="input-search-query"
+              type="search"
+              className="search-input"
+              placeholder="Zoek op club, speler of trainer (bijv. Ajax, PSV, Feyenoord, Oranje)…"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                id="btn-clear-search"
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setSearchQuery('')}
+                aria-label="Wis zoekterm"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          {archiveList.length > 0 && (
+            <label className="mobile-archive-wrap" htmlFor="select-archive-mobile">
+              <Calendar size={15} aria-hidden="true" />
+              <span className="sr-only">Kies ochtendeditie</span>
+              <select
+                id="select-archive-mobile"
+                className="archive-select"
+                value={selectedEditionId}
+                onChange={(e) => handleSelectArchive(e.target.value)}
+                aria-label="Kies ochtendeditie uit archief"
+              >
+                {archiveList.map((entry) => (
+                  <option key={entry.id} value={entry.id}>
+                    {entry.dateDisplay}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
 
         {loadingInitial && !edition ? (
           <div className="empty-state">
@@ -604,27 +798,33 @@ export function App() {
               podcastChapterStartIndex={builtScript.podcastChapterStartIndex}
               usedSourceNames={builtScript.usedSourceNames}
               selectedTopic={effectiveSelectedTopic}
+              searchQuery={searchQuery}
               activeSegmentIndex={activeSegmentIndex}
               isBriefingActive={
                 playerMode === 'briefing' && speechState !== 'idle'
               }
+              autoScrollEnabled={preferences.autoScrollEnabled}
               activePodcastId={activePodcast?.id ?? null}
               isPodcastPlaying={
                 playerMode === 'podcast' && podcastPlaying
               }
               onPlayFromSegment={handlePlayFromSegment}
               onPlayPodcastEpisode={handlePlayPodcastEpisode}
+              onClearSearch={() => setSearchQuery('')}
             />
 
             <PodcastShelf
               episodes={edition?.podcastEpisodes ?? []}
               selectedTopic={effectiveSelectedTopic}
+              searchQuery={searchQuery}
               activeEpisodeId={activePodcast?.id ?? null}
               isPodcastPlaying={
                 playerMode === 'podcast' && podcastPlaying
               }
+              podcastProgress={podcastProgress}
               onPlayEpisode={handlePlayPodcastEpisode}
               onClearTopicFilter={() => setSelectedTopic('all')}
+              onClearSearch={() => setSearchQuery('')}
             />
           </div>
         )}
@@ -705,6 +905,9 @@ export function App() {
         onTogglePodcastRoundup={(includePodcastRoundup) =>
           setPreferences((prev) => ({ ...prev, includePodcastRoundup }))
         }
+        onToggleAutoScroll={(autoScrollEnabled) =>
+          setPreferences((prev) => ({ ...prev, autoScrollEnabled }))
+        }
         onSelectArchive={handleSelectArchive}
         onResetDefaults={handleResetDefaults}
       />
@@ -735,21 +938,58 @@ export function App() {
         onPause={() => {
           setPodcastPlaying(false);
           setPodcastBuffering(false);
+          if (audioRef.current && activePodcast) {
+            recordEpisodeProgress(
+              activePodcast.id,
+              audioRef.current.currentTime,
+              audioRef.current.duration || activePodcast.durationSeconds || 0
+            );
+          }
         }}
         onWaiting={() => setPodcastBuffering(true)}
         onTimeUpdate={() => {
           if (audioRef.current) {
-            setPodcastCurrentTime(audioRef.current.currentTime);
+            const ct = audioRef.current.currentTime;
+            setPodcastCurrentTime(ct);
+            const now = Date.now();
+            if (activePodcast && now - lastProgressSaveMsRef.current >= 3000) {
+              lastProgressSaveMsRef.current = now;
+              recordEpisodeProgress(
+                activePodcast.id,
+                ct,
+                audioRef.current.duration || activePodcast.durationSeconds || 0
+              );
+            }
           }
         }}
         onLoadedMetadata={() => {
-          if (audioRef.current && Number.isFinite(audioRef.current.duration)) {
-            setPodcastDuration(audioRef.current.duration);
+          const audio = audioRef.current;
+          if (!audio) return;
+          if (Number.isFinite(audio.duration)) {
+            setPodcastDuration(audio.duration);
+          }
+          const resumeAt = pendingResumeTimeRef.current;
+          if (
+            resumeAt !== null &&
+            resumeAt > 0 &&
+            (!Number.isFinite(audio.duration) || resumeAt < audio.duration - 5)
+          ) {
+            audio.currentTime = resumeAt;
+            setPodcastCurrentTime(resumeAt);
+            pendingResumeTimeRef.current = null;
           }
         }}
         onEnded={() => {
           setPodcastPlaying(false);
           setPodcastBuffering(false);
+          if (activePodcast) {
+            recordEpisodeProgress(
+              activePodcast.id,
+              0,
+              audioRef.current?.duration || activePodcast.durationSeconds || 0,
+              true
+            );
+          }
         }}
         onError={() => {
           setPodcastPlaying(false);

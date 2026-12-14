@@ -108,6 +108,15 @@ export interface BuiltScript {
   includedNewsCount: number;
 }
 
+export interface PodcastProgressEntry {
+  currentTime: number;
+  duration: number;
+  completed: boolean;
+  updatedAt: number;
+}
+
+export type PodcastProgressMap = Record<string, PodcastProgressEntry>;
+
 export interface UserPreferences {
   topicOrder: TopicId[];
   enabledTopics: Record<TopicId, boolean>;
@@ -117,6 +126,7 @@ export interface UserPreferences {
   jinglesEnabled: boolean;
   musicBedEnabled: boolean;
   includePodcastRoundup: boolean;
+  autoScrollEnabled: boolean;
   browserReminderEnabled: boolean;
   lastNotifiedEditionId: string;
 }

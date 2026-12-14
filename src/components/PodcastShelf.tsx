@@ -1,16 +1,23 @@
-import { ExternalLink, Headphones, Pause, Play } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Headphones, Pause, Play } from 'lucide-react';
 import { useState } from 'react';
 import { TOPIC_META } from '../constants/topics';
-import type { PodcastEpisode, TopicId } from '../types/briefing';
+import type {
+  PodcastEpisode,
+  PodcastProgressMap,
+  TopicId,
+} from '../types/briefing';
 import { formatDurationClock, formatRelativeTimeNl } from '../utils/scriptBuilder';
 
 interface PodcastShelfProps {
   episodes: PodcastEpisode[];
   selectedTopic: TopicId | 'all';
+  searchQuery: string;
   activeEpisodeId: string | null;
   isPodcastPlaying: boolean;
+  podcastProgress: PodcastProgressMap;
   onPlayEpisode: (episode: PodcastEpisode) => void;
   onClearTopicFilter: () => void;
+  onClearSearch: () => void;
 }
 
 const SHOW_INITIALS: Record<string, string> = {
@@ -46,13 +53,17 @@ function PodcastArtwork({ episode }: { episode: PodcastEpisode }) {
 export function PodcastShelf({
   episodes,
   selectedTopic,
+  searchQuery,
   activeEpisodeId,
   isPodcastPlaying,
+  podcastProgress,
   onPlayEpisode,
   onClearTopicFilter,
+  onClearSearch,
 }: PodcastShelfProps) {
   const [selectedShow, setSelectedShow] = useState<string>('all');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const shows = Array.from(
     new Map(episodes.map((ep) => [ep.showId, ep.showName])).entries()
@@ -63,10 +74,18 @@ export function PodcastShelf({
       ? episodes
       : episodes.filter((ep) => ep.topics.includes(selectedTopic));
 
-  const visibleEpisodes =
+  const filteredByShow =
     selectedShow === 'all'
       ? filteredByTopic
       : filteredByTopic.filter((ep) => ep.showId === selectedShow);
+
+  const visibleEpisodes = normalizedQuery
+    ? filteredByShow.filter((ep) =>
+        `${ep.title} ${ep.description} ${ep.showName}`
+          .toLowerCase()
+          .includes(normalizedQuery)
+      )
+    : filteredByShow;
 
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -123,6 +142,7 @@ export function PodcastShelf({
             onClick={() => {
               setSelectedShow('all');
               onClearTopicFilter();
+              onClearSearch();
             }}
           >
             Toon alle afleveringen
@@ -136,6 +156,16 @@ export function PodcastShelf({
           const durationText = ep.durationSeconds
             ? formatDurationClock(ep.durationSeconds)
             : 'Audio';
+
+          const saved = podcastProgress[ep.id];
+          const totalDur = saved?.duration || ep.durationSeconds || 0;
+          const hasResumePoint = Boolean(
+            saved && !saved.completed && saved.currentTime >= 10
+          );
+          const progressPct =
+            saved && totalDur > 0
+              ? Math.min(100, Math.round((saved.currentTime / totalDur) * 100))
+              : 0;
 
           return (
             <article
@@ -153,6 +183,12 @@ export function PodcastShelf({
                     <span className="mono-stat">{durationText}</span>
                     <span>·</span>
                     <span>{formatRelativeTimeNl(ep.publishedAt)}</span>
+                    {saved?.completed && (
+                      <span className="podcast-completed-badge">
+                        <CheckCircle2 size={12} aria-hidden="true" />
+                        Beluisterd
+                      </span>
+                    )}
                   </div>
                   <h3 className="podcast-title">{ep.title}</h3>
                 </div>
@@ -176,6 +212,20 @@ export function PodcastShelf({
                       {isExpanded ? 'Minder tonen' : 'Lees samenvatting'}
                     </button>
                   )}
+                </div>
+              )}
+
+              {hasResumePoint && saved && (
+                <div className="podcast-saved-progress">
+                  <div className="podcast-saved-track">
+                    <div
+                      className="podcast-saved-fill"
+                      style={{ width: `${Math.max(4, progressPct)}%` }}
+                    />
+                  </div>
+                  <span className="mono-stat">
+                    Verder bij {formatDurationClock(saved.currentTime)}
+                  </span>
                 </div>
               )}
 
@@ -218,7 +268,11 @@ export function PodcastShelf({
                   ) : (
                     <>
                       <Play size={14} aria-hidden="true" />
-                      {isCurrent ? 'Hervat aflevering' : 'Beluister'}
+                      {isCurrent
+                        ? 'Hervat aflevering'
+                        : hasResumePoint
+                        ? `Hervat (${formatDurationClock(saved!.currentTime)})`
+                        : 'Beluister'}
                     </>
                   )}
                 </button>

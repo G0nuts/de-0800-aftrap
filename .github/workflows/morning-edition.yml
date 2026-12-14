@@ -2,9 +2,9 @@ name: Bouw 08:00 Ochtendeditie
 
 on:
   schedule:
-    # Draait om 06:50 UTC (07:50 CET wintertijd) en 05:50 UTC (07:50 CEST zomertijd)
-    - cron: '50 5 * * *'
-    - cron: '50 6 * * *'
+    # Draait om 06:45 UTC (07:45 CET wintertijd) en 05:45 UTC (07:45 CEST zomertijd)
+    - cron: '45 5 * * *'
+    - cron: '45 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,38 +14,43 @@ jobs:
   build-morning-edition:
     runs-on: ubuntu-latest
     steps:
-      - name: Controleer Nederlandse tijd (07:xx voor 08:00 editie)
-        id: timecheck
+      - name: Haal code op
+        uses: actions/checkout@v4
+
+      - name: Controleer of de editie van vandaag gebouwd moet worden
+        id: check
         run: |
           NL_HOUR=$(TZ="Europe/Amsterdam" date +%H)
-          echo "Huidig uur in Nederland: $NL_HOUR"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$NL_HOUR" = "07" ]; then
+          TODAY=$(TZ="Europe/Amsterdam" date +%Y-%m-%d)
+          FILE="public/editions/${TODAY}.json"
+          echo "Nederlandse datum: $TODAY, uur: $NL_HOUR, bestand bestaat: $([ -f "$FILE" ] && echo ja || echo nee)"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$((10#$NL_HOUR))" -ge 7 ] && [ ! -f "$FILE" ]; then
+            # Draait ook als GitHub Actions vertraagd start na 07:59, zolang vandaag nog niet bestaat
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Haal code op
-        if: steps.timecheck.outputs.should_run == 'true'
-        uses: actions/checkout@v4
-
       - name: Installeer Node.js 22
-        if: steps.timecheck.outputs.should_run == 'true'
+        if: steps.check.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Installeer afhankelijkheden
-        if: steps.timecheck.outputs.should_run == 'true'
+        if: steps.check.outputs.should_run == 'true'
         run: npm ci
 
       - name: Verzamel nieuws en bouw 08:00 editie
-        if: steps.timecheck.outputs.should_run == 'true'
+        if: steps.check.outputs.should_run == 'true'
         run: node scripts/build-edition.mjs
 
       - name: Sla nieuwe ochtendeditie op in repository
-        if: steps.timecheck.outputs.should_run == 'true'
+        if: steps.check.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

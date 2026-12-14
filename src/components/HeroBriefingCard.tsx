@@ -1,4 +1,4 @@
-import { Clock, Pause, Play, Radio, RefreshCw } from 'lucide-react';
+import { Clock, Pause, Play, Radio, RefreshCw, Share2 } from 'lucide-react';
 import { BRIEFING_LENGTH_OPTIONS } from '../constants/topics';
 import type { BriefingEdition, BriefingLength } from '../types/briefing';
 import type { CountdownStatus } from '../utils/reminder';
@@ -16,6 +16,7 @@ interface HeroBriefingCardProps {
   isRefreshing: boolean;
   onTogglePlayBriefing: () => void;
   onRefreshLive: () => void;
+  onShareBriefing: () => void;
   onChangeLength: (length: BriefingLength) => void;
 }
 
@@ -31,6 +32,7 @@ export function HeroBriefingCard({
   isRefreshing,
   onTogglePlayBriefing,
   onRefreshLive,
+  onShareBriefing,
   onChangeLength,
 }: HeroBriefingCardProps) {
   const durationLabel = formatDurationMinutesLabel(
@@ -121,6 +123,18 @@ export function HeroBriefingCard({
               aria-hidden="true"
             />
             {isRefreshing ? 'Live nieuws ophalen…' : 'Ververs live nieuws'}
+          </button>
+
+          <button
+            id="btn-share-briefing"
+            type="button"
+            className="btn btn-ghost"
+            onClick={onShareBriefing}
+            disabled={!edition || includedNewsCount === 0}
+            title="Kopieer een kort overzicht voor WhatsApp of e-mail"
+          >
+            <Share2 size={15} aria-hidden="true" />
+            Kopieer overzicht
           </button>
         </div>
 

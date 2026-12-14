@@ -22,6 +22,7 @@ interface SettingsDrawerProps {
   onToggleJingles: (enabled: boolean) => void;
   onToggleMusicBed: (enabled: boolean) => void;
   onTogglePodcastRoundup: (enabled: boolean) => void;
+  onToggleAutoScroll: (enabled: boolean) => void;
   onSelectArchive: (editionId: string) => void;
   onResetDefaults: () => void;
 }
@@ -40,6 +41,7 @@ export function SettingsDrawer({
   onToggleJingles,
   onToggleMusicBed,
   onTogglePodcastRoundup,
+  onToggleAutoScroll,
   onSelectArchive,
   onResetDefaults,
 }: SettingsDrawerProps) {
@@ -239,6 +241,25 @@ export function SettingsDrawer({
                 type="checkbox"
                 checked={preferences.includePodcastRoundup}
                 onChange={(e) => onTogglePodcastRoundup(e.target.checked)}
+                style={{ width: 18, height: 18, accentColor: 'var(--brand-green)' }}
+              />
+            </label>
+
+            <label className="toggle-row" htmlFor="check-auto-scroll">
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                  Automatisch meescrollen
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                  Schuif het draaiboek rustig mee naar het actuele bericht tijdens het
+                  luisteren
+                </div>
+              </div>
+              <input
+                id="check-auto-scroll"
+                type="checkbox"
+                checked={preferences.autoScrollEnabled}
+                onChange={(e) => onToggleAutoScroll(e.target.checked)}
                 style={{ width: 18, height: 18, accentColor: 'var(--brand-green)' }}
               />
             </label>

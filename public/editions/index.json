@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-14",
+    "dateDisplay": "Maandag 14 december 2026",
+    "editionLabel": "Ochtendeditie 08:00",
+    "generatedAt": "2026-12-14T09:19:03.583Z",
+    "newsCount": 42,
+    "podcastCount": 15,
+    "path": "/editions/2026-12-14.json"
+  },
+  {
+    "id": "2026-12-13",
+    "dateDisplay": "Zondag 13 december 2026",
+    "editionLabel": "Ochtendeditie 08:00",
+    "generatedAt": "2026-12-13T08:28:58.799Z",
+    "newsCount": 42,
+    "podcastCount": 15,
+    "path": "/editions/2026-12-13.json"
+  },
+  {
     "id": "2026-12-12",
     "dateDisplay": "Zaterdag 12 december 2026",
     "editionLabel": "Ochtendeditie 08:00",

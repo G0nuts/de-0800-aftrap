@@ -132,6 +132,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   jinglesEnabled: true,
   musicBedEnabled: true,
   includePodcastRoundup: true,
+  autoScrollEnabled: true,
   browserReminderEnabled: false,
   lastNotifiedEditionId: '',
 };
