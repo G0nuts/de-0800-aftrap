@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-16",
+    "dateDisplay": "Woensdag 16 december 2026",
+    "editionLabel": "Ochtendeditie 08:00",
+    "generatedAt": "2026-12-16T16:19:49.871Z",
+    "newsCount": 42,
+    "podcastCount": 15,
+    "path": "/editions/2026-12-16.json"
+  },
+  {
     "id": "2026-12-14",
     "dateDisplay": "Maandag 14 december 2026",
     "editionLabel": "Ochtendeditie 08:00",
