@@ -1,348 +1,480 @@
 {
-  "id": "2026-12-19",
+  "id": "2026-12-20",
   "editionType": "morning-0800",
   "editionLabel": "Ochtendeditie 08:00",
-  "generatedAt": "2026-12-19T11:00:52.511Z",
-  "dateDisplay": "Zaterdag 19 december 2026",
+  "generatedAt": "2026-12-20T11:12:06.035Z",
+  "dateDisplay": "Zondag 20 december 2026",
   "newsItems": [
     {
-      "id": "vp-f3a2b3d0d7e8",
-      "title": "VP-Voetbalkantine: ‘Cruijff moet opstappen als Ajax geen kampioen wordt dit jaar’",
-      "summary": "De voetbalkantine is de ideale plek om na de wedstrijd met je vrienden nog even lekker bij te praten en wat te drinken. De VP-Voetbalkantine is een offtopic rubriek waar elk onderwerp mag worden besproken.",
+      "id": "vi-6d417d177d9a",
+      "title": "Trauner had voor Feyenoord nog een jaar door willen gaan",
+      "summary": "Gernot Trauner geniet in zijn thuisland Oostenrijk inmiddels van zijn pensioen, maar had ook nog onder contract kunnen staan bij Feyenoord. 'Maar de leiding dacht er anders over.'",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/nieuws/trauner-had-voor-feyenoord-nog-een-jaar-door-willen-gaan",
+      "publishedAt": "2026-12-20T11:11:31.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/16/b02de4b90ce237bb810f9cba10a8d5cf6261a061.jpg?width=1200"
+    },
+    {
+      "id": "nos-0f7ed69773ce",
+      "title": "Emotionele Gouweleeuw beëindigt carrière bij Augsburg met fraaie records",
+      "summary": "Voor voetballer Jeffrey Gouweleeuw zit zijn loopbaan erop. Een loopbaan die de 35-jarige verdediger zaterdagavond afsloot met meerdere records op zak.",
+      "sourceId": "nos",
+      "sourceName": "NOS Voetbal",
+      "url": "https://nos.nl/l/2644758",
+      "publishedAt": "2026-12-20T11:10:34.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://images.cdn.nos.nl/5/3/R/s/y/Y/T3AAEsPKZz89qa495h6x4CbtJWo6GfuaQRa5NyL/817x229x2352x1323-1024x576.webp"
+    },
+    {
+      "id": "vp-c3c480401421",
+      "title": "'Feyenoord is een grote club. Als Rigaux mij belt, gaan we zeker even praten'",
+      "summary": "Robin Veldman staat open voor een overstap naar Feyenoord. De trainer van sc Heerenveen wordt genoemd als mogelijke opvolger van Giovanni van Bronckhorst en sluit een vertrek naar Rotterdam niet uit.",
       "sourceId": "vp",
       "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171946/vp-voetbalkantine-cruijff-moet-opstappen-als-ajax-geen-kampioen-wordt-dit-jaar.html",
-      "publishedAt": "2026-12-19T11:00:00.000Z",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172243/veldman-sluit-stap-naar-feyenoord-niet-uit.html",
+      "publishedAt": "2026-12-20T11:07:50.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/20/02f44b28c45ed13d2b9b161ae32b9197ec8d4848.jpg?width=1200"
+    },
+    {
+      "id": "nu-sport-445d5377c05b",
+      "title": "Live | Eredivisie | NEC en ADO trappen slotdag af, later Feyenoord en Ajax",
+      "summary": "Goedendag en welkom in dit liveblog. Hier houd ik, Suus ten Kate, je op de hoogte van de Eredivisie-wedstrijden van vandaag. Veel plezier!",
+      "sourceId": "nu-sport",
+      "sourceName": "NU.nl Sport",
+      "url": "https://www.nu.nl/voetbal/6420508/eredivisie-nec-en-ado-trappen-slotdag-af-later-feyenoord-en-ajax.html",
+      "publishedAt": "2026-12-20T11:01:19.000Z",
+      "topics": [
+        "ajax",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "ajax",
+      "imageUrl": "https://images.nu.nl/m/ft0xy3aanucc_sqr256/443/0/2361/2361/eredivisie-nec-en-ado-trappen-slotdag-af-later-feyenoord-en-ajax.jpg"
+    },
+    {
+      "id": "vp-c582e8501b0b",
+      "title": "Van Duijn blikt terug op 'wisselvallige' eerste seizoenshelft: 'Nu doorpakken'",
+      "summary": "Sem van Duijn ziet een positieve ontwikkeling bij FC Utrecht. De spits merkt dat er meer structuur in het spel van de Domstedelingen komt na een uiterst moeizame start van het seizoen.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/videos/2172216/van-duijn-over-eerste-seizoenshelft-fc-utrecht-wisselvallig.html",
+      "publishedAt": "2026-12-20T11:00:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-20t030033-van-duijn-over-bewogen-eerste-seizoenshelft-wisselvallig.jpg?width=1200"
+    },
+    {
+      "id": "vp-2e1f10c2e5ef",
+      "title": "Schaken ziet logische aanvoerder bij Feyenoord: 'Hij is geliefd bij het publiek'",
+      "summary": "Ruben Schaken vindt Givairo Read een logische opvolger van Luciano Valente als aanvoerder bij Feyenoord. Rick Kruys wijst daarentegen op de grote verantwoordelijkheid die het aanvoerderschap met zich meebrengt voor de twintigjarige verdediger.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172253/schaken-kruys-en-kraay-bespreken-aanvoerderschap-read-bij-feyenoord.html",
+      "publishedAt": "2026-12-20T10:58:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/16/9bd364b6c2579596ffb31623dc06347eccc1b2a4.jpg?width=1200"
+    },
+    {
+      "id": "vi-4e4f5ff05b9e",
+      "title": "'Feyenoord-FC Twente is niet te voorspellen'",
+      "summary": "Feyenoord en FC Twente treffen elkaar dit weekend in De Kuip, maar een duidelijke favoriet aanwijzen is lastig. FC Twente kampt met de nodige blessures en speelt midweeks nog in Europa, terwijl Feyenoord eveneens niet in de beste fase zit.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/video/feyenoord-fc-twente-is-niet-te-voorspellen",
+      "publishedAt": "2026-12-20T10:45:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/videofeed/previews/2026-12-20t110937--feyenoord-fc-twente-is-niet-te-voorspellen.jpg?width=1200"
+    },
+    {
+      "id": "vp-8a642399f6be",
+      "title": "VP Talent Award 2026: Feyenoord-captain Read legt beslag op zilver",
+      "summary": "Wie is het grootste talent van de Eredivisie? De stemmen zijn geteld en de uitslag van de VP Talent Award 2026 is bekend. De komende dagen tellen we af naar de winnaar. Voor het zover is zetten we de nummer drie en twee in het zonnetje.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2171790/givairo-read-pakt-zilver-in-de-vp-talent-award-2026.html",
+      "publishedAt": "2026-12-20T10:45:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/20/0b4325351a153739593625a123488abab050eef7.jpg?width=1200"
+    },
+    {
+      "id": "vp-daa4b7a3826f",
+      "title": "Clement diep geraakt door eerbetoon Norwich-fans: 'Jullie zitten in mijn hart'",
+      "summary": "'Jullie zitten allemaal diep in mijn hart.' Met die woorden bedankt Philippe Clement de supporters van Norwich City na een bijzonder emotionele middag op Carrow Road.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172245/clement-diep-geraakt-door-eerbetoon-norwich-fans.html",
+      "publishedAt": "2026-12-20T10:43:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/09/db4dbcd56d39441691b7151ba5ad828aac71be98.jpg?width=1200"
+    },
+    {
+      "id": "ad-0d7b5dd5b571",
+      "title": "LIVE eredivisie | Minuut stilte voor overleden moeder NEC-trainer, ADO Den Haag op jacht naar eerste zege onder Steijn",
+      "summary": "ADO Den Haag vecht tegen degradatie en gaat vandaag op bezoek bij NEC. Wint de nummer zeventien van de eredivisie voor het eerst onder Maurice Steijn? Volg het vanaf 12.15 uur live.",
+      "sourceId": "ad",
+      "sourceName": "AD Voetbal",
+      "url": "https://www.ad.nl/voetbal/live-eredivisie-minuut-stilte-voor-overleden-moeder-nec-trainer-ado-den-haag-op-jacht-naar-eerste-zege-onder-steijn~ac272641/",
+      "publishedAt": "2026-12-20T10:41:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://images.ad.nl/Y2ZlNmJmZjk1NmMzOTYwNDljYWUvZGlvLzI4MTUxNDEwMS9maXQtd2lkdGgvNDAw/nijmegen-20-12-2026-stadium-de-goffert-season-2026-2027-dutch-eredivisie-football-match-between-nec-nijmegen-and-ado-den-haag-picture-shows-ado-den-haag-trainer-coach-maurice-steijn-and-ado-den-haag-sporting-director-steven-gunn"
+    },
+    {
+      "id": "vp-c59de86a548d",
+      "title": "Kraay lyrisch: 'Hij is de allerbeste opbouwende keeper van het westelijk halfrond'",
+      "summary": "Hans Kraay junior is lovend over Ronald Koeman junior. De ESPN-analist vindt de 31-jarige doelman dan ook de best opbouwende keeper. Rick Kruys geniet eveneens van de Telstar-sluitpost.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172237/kraay-onder-de-indruk-van-koeman-jr.html",
+      "publishedAt": "2026-12-20T10:37:35.000Z",
+      "topics": [
+        "nederlands-elftal",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-elftal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/e3016d6250a5093ac3468569ccf93ae892df3838.jpg?width=1200"
+    },
+    {
+      "id": "telegraaf-a2fadb619b80",
+      "title": "Ihattaren en Buijs luiden de noodklok bij Fortuna Sittard: ’Dat is zwaar frustrerend’",
+      "summary": "Nadat Mohamed Ihattaren maandenlang niet voor de camera van ESPN verscheen, deed de aanvaller van Fortuna Sittard dit wel na de nederlaag tegen Sparta: 2-1. De geboren Utrechter had een duidelijke boodschap voor de directie van de Limburgse club.",
+      "sourceId": "telegraaf",
+      "sourceName": "De Telegraaf",
+      "url": "https://www.telegraaf.nl/sport/voetbal/ihattaren-en-buijs-luiden-de-noodklok-bij-fortuna-sittard-dat-is-zwaar-frustrerend/166530582.html",
+      "publishedAt": "2026-12-20T10:37:20.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://prod-img.telegraaf.nl/public/sport/n3ce4x-collage-flexible-20261220-1.jpg/alternates/BASE_SIXTEEN_NINE/collage-flexible-20261220%201.jpg"
+    },
+    {
+      "id": "vp-ce9e90a1aa0d",
+      "title": "Van Duijn zeit 'stijgende lijn' bij FC Utrecht: 'Hebben steeds meer vertrouwen'",
+      "summary": "Sem van Duijn is tevreden na het gelijkspel (0-0) tegen sc Heerenveen. FC Utrecht heeft sinds het aantreden van interim-trainer Mark Otten de weg omhoog ingezet en maakte zaterdag een einde aan de indrukwekkende zegereeks van Heerenveen.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/videos/2172212/van-duijn-tevreden-na-gelijkspel-fc-utrecht-tegen-sc-heerenveen.html",
+      "publishedAt": "2026-12-20T10:25:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-20t025558-fc-utrecht-tevreden-met-gelijkspel-hebben-een-stijgende-lijn.jpg?width=1200"
+    },
+    {
+      "id": "vp-19d85649595a",
+      "title": "Praat mee op VP: NEC – ADO Den Haag",
+      "summary": "NEC en ADO Den Haag openen zondagmiddag de laatste Eredivisiespeelronde van 2026. De wedstrijd begint om 12.15 uur. Volg het duel hieronder in de live-omgeving van VoetbalPrimeur en praat mee!",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2171312/praat-mee-op-vp-nec-ado-den-haag.html",
+      "publishedAt": "2026-12-20T10:16:25.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/10/19/7dd480e308bc34be580ca9f09bbc6a13301b3857.jpg?width=1200"
+    },
+    {
+      "id": "telegraaf-c73e2f34167e",
+      "title": "LIVE Eredivisie | Dick Schreuder keert terug op bank van NEC, minuut stilte vooraf voor zijn overleden moeder",
+      "summary": "De zeventiende speelronde in de Eredivisie gaat zaterdag verder met drie duels. Koploper PSV, Ajax en Feyenoord komen zondag in actie. Eerst is het om 12.15 uur de beurt aan NEC en ADO Den Haag.",
+      "sourceId": "telegraaf",
+      "sourceName": "De Telegraaf",
+      "url": "https://www.telegraaf.nl/sport/voetbal/live-eredivisie-dick-schreuder-keert-terug-op-bank-van-nec-minuut-stilte-vooraf-voor-zijn-overleden-moeder/166444985.html",
+      "publishedAt": "2026-12-20T10:15:00.000Z",
+      "topics": [
+        "ajax",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "ajax",
+      "imageUrl": "https://prod-img.telegraaf.nl/public/sport/3o9jcv-anp-578592520-1.jpg/alternates/BASE_SIXTEEN_NINE/ANP-578592520%201.jpg"
+    },
+    {
+      "id": "vi-f52b6959be5a",
+      "title": "FC Twente heeft een dieseldoelsaldo",
+      "summary": "FC Twente heeft dit seizoen een opvallend wedstrijdverloop. De ploeg van John van den Brom komt relatief moeilijk op gang, maar maakt dat in de slotfase ruimschoots goed.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/video/fc-twente-heeft-een-dieseldoelsaldo",
+      "publishedAt": "2026-12-20T10:15:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/videofeed/previews/2026-12-20t110509-fc-twente-heeft-een-dieseldoelsaldo.jpg?width=1200"
+    },
+    {
+      "id": "vp-17a93995c3f9",
+      "title": "Kraay 'helemaal in de war' door Feyenoord-aanvaller: 'Is het nou een miskoop of?'",
+      "summary": "Hans Kraay junior verbaast zich over Gonçalo Borges. De aanvaller van Feyenoord weet lang niet altijd te overtuigen sinds zijn transfer naar Rotterdam, maar scoorde woensdag tegen GVVV een prachtige treffer.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172233/hans-kraay-junior-in-de-war-door-feyenoord-aanvaller-borges.html",
+      "publishedAt": "2026-12-20T10:11:39.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/09/18/a20f60bb3232788ede1b361da580f074f74bca48.jpg?width=1200"
+    },
+    {
+      "id": "vi-0c08b1b2e563",
+      "title": "VI Live: Man Utd op bezoek bij Arsenal, NEC tegen ADO en Groningen naar Cambuur",
+      "summary": "Buiten de traditionele topdrie (die een apart liveblog hebben) staan er zondag met NEC tegen ADO Den Haag en SC Cambuur tegen FC Groningen nog twee Eredivisie-duels klaar.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/nieuws/vi-live-man-utd-op-bezoek-bij-arsenal-nec-tegen-ado-en-groningen-naar-cambuur",
+      "publishedAt": "2026-12-20T10:09:34.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/20/05ce354288f4ee75570cbb39d99274ef87520557.png?width=1200"
+    },
+    {
+      "id": "vi-53e8d761e316",
+      "title": "VI Live: Ajax won slechts één van de laatste vijf duels met Go Ahead",
+      "summary": "Ajax gaat zondagmiddag om 16.45 uur op bezoek bij Go Ahead Eagles. De laatste ontmoetingen hadden de Amsterdammers telkens veel moeite met Go Ahead. De laatste vijf duels leverden vier gelijke spelen en slechts één zege op.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/nieuws/vi-live-go-ahead-eagles-tegen-ajax-in-de-eredivisie",
+      "publishedAt": "2026-12-20T10:03:48.000Z",
+      "topics": [
+        "ajax",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "ajax",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/14/09510a0125faa38269090072139dc4c729b55edc.jpg?width=1200"
+    },
+    {
+      "id": "vi-0fa1dd59ad0a",
+      "title": "VI Live: FC Twente kan Feyenoord volgende tik geven en gapend gat creëren",
+      "summary": "Feyenoord neemt het zondagmiddag om 14.30 uur op tegen FC Twente. De Tukkers kunnen de in beroerde vorm verkerende concurrent de volgende tik uitdelen en het gat laten groeien naar zeven punten. Of dat lukt, volg je in deze VI Live.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/nieuws/vi-live-feyenoord-tegen-fc-twente-in-de-eredivisie",
+      "publishedAt": "2026-12-20T10:03:32.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/14/68c116cbb71fcd751e5770bcf57b5fe03c84fab4.jpg?width=1200"
+    },
+    {
+      "id": "vi-604805f5abbe",
+      "title": "Den Uil toont ambitie: 'Dit is een kans voor Excelsior'",
+      "summary": "Met twintig punten op zak gaat Excelsior aan het kerstdiner. Ondanks de 1-3 nederlaag tegen AZ overheerst bij trainer Ruben den Uil tevredenheid over de eerste seizoenshelft.",
+      "sourceId": "vi",
+      "sourceName": "Voetbal International",
+      "url": "https://www.vi.nl/pro/den-uil-toont-ambitie-dit-is-een-kans-voor-excelsior",
+      "publishedAt": "2026-12-20T10:00:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/20/9a8fb736974b94acfd993aecb0761200723d7f46.jpg?width=1200"
+    },
+    {
+      "id": "vp-eeb59fc23bef",
+      "title": "Bosz valt even stil na vraag over 'verrassing' PSV: 'Je zit er zo midden in...'",
+      "summary": "Peter Bosz heeft een positieve eerste seizoenshelft achter de rug met PSV. De Eindhovenaren staan wederom bovenaan in de Eredivisie en laat een goede indruk achter op het veld. Wat heeft de trainer het meeste verrast in de eerste helft van het seizoen?",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/videos/2172210/bosz-valt-even-stil-na-vraag-over-verrassing-psv.html",
+      "publishedAt": "2026-12-20T10:00:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t142311-bosz-valt-even-stil-na-vraag-over-verrassing-misschien-wel-deze-vraag.jpg?width=1200"
+    },
+    {
+      "id": "vp-26065cb359de",
+      "title": "Ruben Schaken vergelijkt zoon met Real Madrid-ster: 'Ik heb vertrouwen in hem'",
+      "summary": "Ruben Schaken noemt zijn zoon Kirayno Schaken een type Vinicius Junior. Dat vertelt de zevenvoudig Oranje-international in Goedemorgen Eredivisie op ESPN. De voormalig Feyenoorder krijgt de vraag welke van zijn twee zoons beter is.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172226/ruben-schaken-vergelijkt-zoon-met-real-madrid-ster-vinicius.html",
+      "publishedAt": "2026-12-20T09:57:46.000Z",
+      "topics": [
+        "nederlands-elftal",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-elftal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/03/31/c9e4aea0c72b326fe32067b88c82fb25c2a28c03.jpg?width=1200"
+    },
+    {
+      "id": "vp-f02b0194a49b",
+      "title": "Kraay jr. ziet vleugen Arjen Robben in Feyenoord-talent (17): 'Alles met links'",
+      "summary": "Ruben Schaken is enorm trots op zijn zoon Jerayno Schaken. De buitenspeler van Feyenoord maakt dit seizoen een stormachtige ontwikkeling door en breekt door in De Kuip.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172218/ruben-schaken-over-zijn-zoon-jerayno-kraay-over-robben-vergelijking.html",
+      "publishedAt": "2026-12-20T09:50:21.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/27/5dce9ebd987946236d416eeab3295c7e678a84a2.png?width=1200"
+    },
+    {
+      "id": "vp-6ef09b13d0ba",
+      "title": "Feyenoord-parel sprak met FC Twente: 'Ze wilden paar miljoen euro betalen'",
+      "summary": "Feyenoord-parel Jerayno Schaken heeft afgelopen zomer gesprekken gevoerd met FC Twente. Dat heeft zijn vader Ruben Schaken bevestigd in de uitzending van Goedemorgen Eredivisie op ESPN.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172223/ruben-schaken-bevestigt-interesse-van-fc-twente-in-jerayno-schaken.html",
+      "publishedAt": "2026-12-20T09:49:00.000Z",
+      "topics": [
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "nederlands-voetbal",
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/27/5dce9ebd987946236d416eeab3295c7e678a84a2.png?width=1200"
+    },
+    {
+      "id": "vp-a363819087d8",
+      "title": "'AC Milan houdt Ajax-flop Forbs in de gaten, maar heeft duurdere droomkandidaat'",
+      "summary": "Carlos Forbs speelt zich bij Club Brugge steeds meer op de radar van Europese topclubs. Ook in Italië wordt de Portugese flankaanvaller genoemd bij een club die op zoek is naar een aanvallende versterking.",
+      "sourceId": "vp",
+      "sourceName": "VoetbalPrimeur",
+      "url": "https://www.voetbalprimeur.nl/nieuws/2172221/carlos-forbs-staat-op-de-radar-van-ac-milan.html",
+      "publishedAt": "2026-12-20T09:28:00.000Z",
       "topics": [
         "ajax"
       ],
       "primaryTopic": "ajax",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/a12d4b1f02da3ad01a8ff13463e7868d74909eee.jpg?width=1200"
+      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/21/a4f3707edc4b23d152b7db64bf16291f9b57daea.jpg?width=1200"
     },
     {
-      "id": "vi-3121f66ab650",
-      "title": "The American Dream: deze Rotterdammer laat zijn familie stralen in de MLS",
-      "summary": "Cherrion Valerius (21) leeft The American Dream. De jonge rechtsback groeide in armoede op in Rotterdam, maar heeft zijn draai nu gevonden in de MLS. Minnesota United nam hem over van NAC, een transfer die het leven van de hele familie veranderde.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/pro/the-american-dream-deze-rotterdammer-laat-zijn-familie-stralen-in-de-mls",
-      "publishedAt": "2026-12-19T11:00:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/0d4451d5de8521f4d2a8905c536f49f766087713.jpg?width=1200"
-    },
-    {
-      "id": "vp-83c2ce75f098",
-      "title": "VP Talent Award 2026: Ruud Nijstad (18) bekroont topjaar met brons",
-      "summary": "Wie is het grootste talent van de Eredivisie? De stemmen zijn geteld en de uitslag van de VP Talent Award 2026 is bekend. De komende dagen tellen we af naar de winnaar. Voor het zover is zetten we de nummer drie en twee in het zonnetje.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171792/ruud-nijstad-pakt-brons-in-vp-talent-award-2026.html",
-      "publishedAt": "2026-12-19T11:00:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/d83bc78abb7c78138817eec1f64fb011c2a00068.jpg?width=1200"
-    },
-    {
-      "id": "vp-a06d730d4aee",
-      "title": "Driessen tempert enthousiasme om De Bruyne-transfer PSV: 'Verval in volle gang'",
-      "summary": "Valentijn Driessen is niet zo enthousiast over de transfer van Kevin De Bruyne naar PSV. De journalist vindt dat de Belgische superster in een verval is geraakt bij zijn huidige club Napoli. Hij wijst daarbij op de status van De Bruyne in Italië.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171944/driessen-tempert-enthousiasme-om-de-bruyne-transfer-psv.html",
-      "publishedAt": "2026-12-19T10:57:46.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/17/c25ffd90bac379780bd045e417362125c9bb4e90.jpg?width=1200"
-    },
-    {
-      "id": "vp-05e8f400bdb2",
-      "title": "'Oud-NEC'er maakt indruk in Engeland en kan fraaie transfer naar Ligue 1 maken'",
-      "summary": "Anthony Musaba heeft zich met zijn sterke prestaties bij Norwich City in de kijker gespeeld bij Olympique Lyon. De Franse club volgt de 26-jarige buitenspeler nadrukkelijk en overweegt komende zomer toe te slaan. Dat meldt Mounir Boualin namens Transfer365.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171945/anthony-musaba-in-de-belangstelling-van-olympique-lyon.html",
-      "publishedAt": "2026-12-19T10:51:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/00b9e368147548bc907e3820766e92eccdf2a240.jpg?width=1200"
-    },
-    {
-      "id": "vp-7a5d0d28ae55",
-      "title": "Parool: 'Als Ajax geen kampioen wordt, is er een kans dat Cruijff alweer vertrekt'",
-      "summary": "Mocht Ajax geen kampioen worden dit seizoen in de Eredivisie, dan is de kans aanwezig dat technisch directeur Jordi Cruijff alweer vertrekt uit de Johan Cruijff ArenA. Dat schetst Het Parool zaterdagochtend.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171938/het-parool-kans-dat-cruijff-eer-aan-zichzelf-houdt-als-ajax-geen-kampioen-wordt.html",
-      "publishedAt": "2026-12-19T10:49:21.000Z",
-      "topics": [
-        "ajax",
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "ajax",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/b237785e0f6d034253d4639348ac84dd76eba707.jpg?width=1200"
-    },
-    {
-      "id": "vp-9bdbed9860f8",
-      "title": "De Telegraaf bevestigt gesprekken 'bij Feyenoord genoemde Jansen'",
-      "summary": "Pascal Jansen is daadwerkelijk in beeld om aan de slag te gaan bij Royal Antwerp FC. Dat meldt De Telegraaf. Eerder meldde het Belgische Het Nieuwsblad al dat de 53-jarige Nederlander op gesprek ging bij de Belgische topclub.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171934/pascal-jansen-in-beeld-bij-antwerp-na-reeks-trainersontslagen.html",
-      "publishedAt": "2026-12-19T10:48:14.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/22/659564f07b3036fe1da02441759f9a608285d055.jpg?width=1200"
-    },
-    {
-      "id": "vp-2a498a4930e7",
-      "title": "Diemers baalt van situatie De Graafschap: 'Niet leuk om op Vijverberg te spelen'",
-      "summary": "Mark Diemers maakt zich zorgen over de onrust rondom De Graafschap. De middenvelder hoopt dat de supporters en het bestuur van de Doetinchemse club snel dichter bij elkaar komen. Volgens Diemers is het momenteel niet prettig om op De Vijverberg te voetballen.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171942/diemers-verdrietig-om-onrust-bij-de-graafschap-en-supporters.html",
-      "publishedAt": "2026-12-19T10:39:14.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/13/68df12cb1542ee4e30973fb9832afe7f7cfcf8cd.jpg?width=1200"
-    },
-    {
-      "id": "vi-cb5626cdf7c5",
-      "title": "De ongelooflijke zegereeks van Heerenveen: 'Misschien maak je dit nooit meer mee'",
-      "summary": "SC Heerenveen is de nummer drie van de Eredivisie en heeft zijn laatste tien wedstrijden op rij (!) gewonnen. Zaterdag hopen de Friezen de ongelooflijke zegereeks verder uit te breiden bij FC Utrecht. Levi Smans geniet van wat er bij zijn club gebeurt.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/nieuws/de-ongelooflijke-zegereeks-van-heerenveen-misschien-maak-je-dit-nooit-meer-mee",
-      "publishedAt": "2026-12-19T10:38:03.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/e8a1a9701ac1fb596761a1b01910282bf55a1b9e.jpg?width=1200"
-    },
-    {
-      "id": "vp-ba2936555d1f",
-      "title": "Vermoedelijke opstelling Feyenoord: Hulshoff wijzigt opstelling op diverse plekken",
-      "summary": "Feyenoord wist tegen GVVV eindelijk een einde te maken aan de dramatische reeks wedstrijden zonder overwinning. Op zondagmiddag 20 december spelen de Rotterdammers in eigen huis de laatste wedstrijd van het kalenderjaar 2026.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171657/vermoedelijke-opstelling-feyenoord-tegen-fc-twente-in-de-eredivisie.html",
-      "publishedAt": "2026-12-19T10:18:01.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/18/5b504eef4deff322d3e4d1726a105accc7d2675d.jpg?width=1200"
-    },
-    {
-      "id": "vp-554fb6b4f7d2",
-      "title": "'Wat interesseert het mij dat iemand die mij niet écht kent mij een lul vindt?'",
-      "summary": "Peter Bosz weet als geen ander hoe pijnlijk het trainersvak kan zijn. De trainer van PSV leeft mee met Giovanni van Bronckhorst, die onlangs opstapte bij Feyenoord.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171937/bosz-leeft-mee-met-van-bronckhorst-en-bespreekt-psv-seizoen.html",
-      "publishedAt": "2026-12-19T10:17:12.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/08/9c5fe7923fe1212e1f34e6e4f7d526e318594e82.png?width=1200"
-    },
-    {
-      "id": "telegraaf-ff7f2daf7781",
-      "title": "LIVE Eredivisie | Feyenoord neemt zondag afscheid van Timon Wellenreuther, Justin Bijlow na winterstop aan de beurt",
-      "summary": "Met de degradatiekraker tussen Telstar en Willem II wordt vrijdagavond de zeventiende speelronde in de Eredivisie afgetrapt. Koploper PSV, Ajax en Feyenoord komen alle drie pas zondag in actie. Daar zijn aparte liveblogs van.",
+      "id": "telegraaf-fdf3a4138612",
+      "title": "'Noa Lang wil graag naar Ajax'",
+      "summary": "In de voetbalpodcast Kick-off bespreken Valentijn Driessen, Mike Verweij, Pim Sedee en Hein Keijser een mogelijke oplossing voor de rechtsbuitenpositie bij Ajax en de haalbaarheid van de komst van Noa Lang. Klik hier voor de hele podcast.",
       "sourceId": "telegraaf",
       "sourceName": "De Telegraaf",
-      "url": "https://www.telegraaf.nl/sport/voetbal/live-eredivisie-feyenoord-neemt-zondag-afscheid-van-timon-wellenreuther-justin-bijlow-na-winterstop-aan-de-beurt/166444985.html",
-      "publishedAt": "2026-12-19T10:16:08.000Z",
+      "url": "https://www.telegraaf.nl/video/noa-lang-wil-graag-naar-ajax/166497651.html",
+      "publishedAt": "2026-12-20T08:40:00.000Z",
+      "topics": [
+        "ajax"
+      ],
+      "primaryTopic": "ajax",
+      "imageUrl": "https://prod-img.telegraaf.nl/public/incoming/3xc8q3-677.jpeg/alternates/BASE_SIXTEEN_NINE/677.jpeg"
+    },
+    {
+      "id": "nu-sport-68e59e80b1a6",
+      "title": "Oranje-international Gakpo steelt show bij Liverpool: 'Cody is zeer goede afmaker'",
+      "summary": "Cody Gakpo was zaterdag de uitblinker bij Liverpool. Door twee goals van de Oranje-international wonnen 'The Reds' met 2-1 van de Spurs. Gakpo kreeg volop lof van trainer Andoni Iraola, die de aanvaller op zijn geliefde linkerflank liet spelen.",
+      "sourceId": "nu-sport",
+      "sourceName": "NU.nl Sport",
+      "url": "https://www.nu.nl/voetbal/6420500/oranje-international-gakpo-steelt-show-bij-liverpool-cody-is-zeer-goede-afmaker.html",
+      "publishedAt": "2026-12-20T08:21:55.000Z",
+      "topics": [
+        "nederlands-elftal"
+      ],
+      "primaryTopic": "nederlands-elftal",
+      "imageUrl": "https://images.nu.nl/m/vrexocaas8vh_sqr256/837/0/3896/3896/oranje-international-gakpo-steelt-show-bij-liverpool-cody-is-zeer-goede-afmaker.jpg"
+    },
+    {
+      "id": "nos-4a21bf868588",
+      "title": "Europees topscorer Linssen (36) zorgt goed voor lijf én geniet van friet met mayo",
+      "summary": "Hij is 36, maar Bryan Linssen voelt zich op het veld nog geregeld pas 30. Pas zegt hij er dan expliciet bij. \"Want als je boven de dertig bent, vinden ze je in Nederland al snel te oud.",
+      "sourceId": "nos",
+      "sourceName": "NOS Voetbal",
+      "url": "https://nos.nl/l/2644733",
+      "publishedAt": "2026-12-20T07:20:46.000Z",
+      "topics": [
+        "europa-league",
+        "nederlands-voetbal"
+      ],
+      "primaryTopic": "europa-league",
+      "imageUrl": "https://images.cdn.nos.nl/7/6/q/o/X/i/RTaLGRxcw1UUdiiQqetjsffKhMZpt2ubNBEad3N/231x441x3264x1836-1024x576.webp"
+    },
+    {
+      "id": "nos-2ae8900a85be",
+      "title": "Komst van De Bruyne is signaal: 'PSV is nu bestemming voor wereldsterren'",
+      "summary": "Na Mario Götze in 2020 en Ivan Perisic in 2024 lijkt het PSV deze winter wéér te gaan lukken: een voetbalicoon naar Eindhoven halen. Kevin De Bruyne (35) kan voor anderhalf jaar, met een optie voor nog een jaar, bij de eredivisiekoploper tekenen.",
+      "sourceId": "nos",
+      "sourceName": "NOS Voetbal",
+      "url": "https://nos.nl/l/2644725",
+      "publishedAt": "2026-12-20T04:56:01.000Z",
       "topics": [
         "ajax",
+        "champions-league",
         "nederlands-voetbal"
       ],
       "primaryTopic": "ajax",
-      "imageUrl": "https://prod-img.telegraaf.nl/public/incoming/a6sl09-netherlands-feyenoord-vs-wolfsburg/alternates/BASE_SIXTEEN_NINE/Netherlands%20Feyenoord%20vs%20Wolfsburg"
+      "imageUrl": "https://images.cdn.nos.nl/6/5/8/u/9/f/eFBLo39TGFxFJGPqYdmPmCZvWi4uzYgCG94Wa3o/851x70x2480x1395-1024x576.webp"
     },
     {
-      "id": "vi-b0c404b9acef",
-      "title": "Vitesse spreekt ondanks eerdere twijfels vertrouwen uit in Rehm",
-      "summary": "Vitesse heeft het vertrouwen uitgesproken in Rüdiger Rehm. De positie van de 48-jarige Duitse trainer stond de afgelopen tijd onder druk.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/nieuws/vitesse-spreekt-ondanks-eerdere-twijfels-vertrouwen-uit-in-rehm",
-      "publishedAt": "2026-12-19T10:13:27.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/be83d7315a324c73f95a142ebd3c0a1f491503c0.jpg?width=1200"
-    },
-    {
-      "id": "vp-d56453a9608a",
-      "title": "Bosz zorgt voor hilariteit met opmerkelijke winterstopregel voor PSV'ers",
-      "summary": "Peter Bosz heeft vrijdag op de persconferentie met humor gereageerd op de vraag wat zijn spelers tijdens de winterstop wel en niet mogen doen. De PSV-trainer gaat zelf op wintersport en komt met een opmerkelijke regel voor zijn selectie.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/videos/2171920/peter-bosz-grapt-over-winterstopregels-voor-psv-selectie.html",
-      "publishedAt": "2026-12-19T10:10:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t142946-bosz-grapt-over-winterregels-van-psv-selectie-geen-120-meter-schans.jpg?width=1200"
-    },
-    {
-      "id": "vi-dcb42c95dd9a",
-      "title": "Volendam promoveert Burghout tot hoofdtrainer: 'Altijd mijn doel geweest'",
-      "summary": "Nadat eerder deze week RKC Waalwijk met Giovanni Franken een nieuwe trainer presenteerde, maakte FC Volendam op de dag van de laatste competitiewedstrijd van dit kalenderjaar bekend dat Jeroen Burghout de jaargang 26/27 af zal maken als hoofdtrainer.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/pro/volendam-promoveert-burghout-tot-hoofdtrainer-altijd-mijn-doel-geweest",
-      "publishedAt": "2026-12-19T10:00:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/fe27f7a25beb0535fb57dcc681e2be2ce3148e07.jpg?width=1200"
-    },
-    {
-      "id": "vi-1c13bbb23dfe",
-      "title": "Feyenoord neemt komende thuiswedstrijden afscheid van Bijlow en Wellenreuther",
-      "summary": "Feyenoord neemt tijdens de eerstvolgende twee thuiswedstrijden afscheid van voormalige doelmannen van de club Timon Wellenreuther en Justin Bijlow. Het duo wisselde elkaar de afgelopen jaren geregeld af onder de Rotterdamse lat.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/nieuws/feyenoord-neemt-komende-thuiswedstrijden-afscheid-van-bijlow-en-wellenreuther",
-      "publishedAt": "2026-12-19T09:51:21.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/5b8ae5e3e90441e0f5e4bd1679ba8b7b420b1aff.jpg?width=1200"
-    },
-    {
-      "id": "vp-18991ae18fa0",
-      "title": "'Ik ben nooit bang, waarom moeten we bang zijn om naar De Kuip te gaan?'",
-      "summary": "John van den Brom reist zondag vol vertrouwen met FC Twente af naar De Kuip. Na de Conference League-zege op Kairat Almaty (1-0) blikt de oefenmeester vooruit op het treffen met Feyenoord.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/videos/2171921/john-van-den-brom-vol-vertrouwen-richting-feyenoord-fc-twente.html",
-      "publishedAt": "2026-12-19T09:45:00.000Z",
-      "topics": [
-        "conference-league",
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "conference-league",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t001934-waarschuwing-richting-feyenoord-uit-dan-moet-het-echt-beter-dan-vandaag.png?width=1200"
-    },
-    {
-      "id": "vi-d95352acfe01",
-      "title": "Yegoian is koning van de half spaces",
-      "summary": "Excelsior beschikt met Yegoian over een van de opvallendste spelers van de Eredivisie. De middenvelder is dit seizoen bij veel doelpunten betrokken en blijkt op basis van zijn heatmap een bijzonder interessante rol te vervullen.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/video/yegoian-is-koning-van-de-half-spaces",
-      "publishedAt": "2026-12-19T09:45:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/videofeed/previews/2026-12-19t102940-yegoian-is-koning-van-de-half-spaces.jpg?width=1200"
-    },
-    {
-      "id": "vp-25a1535558dc",
-      "title": "Feyenoord neemt tegen FC Twente en PSV afscheid van voormalig publiekslievelingen",
-      "summary": "Feyenoord neemt bij de komende twee thuiswedstrijden afscheid van Timon Wellenreuther en Justin Bijlow. Beide doelmannen vertrokken dit jaar uit De Kuip naar respectievelijk VfL Wolfsburg en Genoa FC.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171922/wellenreuther-en-bijlow-nemen-afscheid-bij-feyenoord.html",
-      "publishedAt": "2026-12-19T09:41:27.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/05/03/eca3c6c9f2db0c555306264e1e92af86f3d5ce51.jpg?width=1200"
-    },
-    {
-      "id": "vi-22e47a9f55ea",
-      "title": "Heilmann schrijft KKD-historie met Heracles: 'Mijn leukste groep ooit'",
-      "summary": "Vincent Heilmann heeft vrijdagavond met Heracles Almelo een trainersrecord in de Keuken Kampioen Divisie op zijn naam geschreven. 'Soms moet je lekker genieten.'",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/nieuws/heilmann-schrijft-kkd-historie-met-heracles-mijn-leukste-groep-ooit",
-      "publishedAt": "2026-12-19T09:34:19.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/19/318f6768afb0c195799f0540a59aa540049fcbf6.jpg?width=1200"
-    },
-    {
-      "id": "vp-1887e4b17a3d",
-      "title": "Van Dijk trekt boetekleed aan bij Liverpool: 'Het was simpelweg niet goed genoeg'",
-      "summary": "Virgil van Dijk kijkt met gemengde gevoelens terug op het kalenderjaar 2026 bij Liverpool. De aanvoerder van The Reds erkent dat de prestaties van de Engelse topclub niet goed genoeg zijn geweest, maar ziet voldoende aanknopingspunten voor een succesvol 2027.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171907/virgil-van-dijk-blikt-terug-op-moeilijk-kalenderjaar-bij-liverpool.html",
-      "publishedAt": "2026-12-19T09:31:28.000Z",
+      "id": "telegraaf-4b209c619457",
+      "title": "Jan Paul van Hecke baalt vanwege niet gegeven penalty, broer gaf Cody Gakpo ’extra kracht’",
+      "summary": "Er had veel meer ingezet voor Tottenham Hotspur. Dat concludeerde Jan Paul van Hecke na afloop van de verloren partij tegen Liverpool (2-1). De verdediger zag zijn ploeggenoot bij het Nederlands elftal, Cody Gakpo, uitblinken bij The Reds.",
+      "sourceId": "telegraaf",
+      "sourceName": "De Telegraaf",
+      "url": "https://www.telegraaf.nl/sport/voetbal/jan-paul-van-hecke-baalt-vanwege-niet-gegeven-penalty-broer-gaf-cody-gakpo-extra-kracht/166524156.html",
+      "publishedAt": "2026-12-19T21:20:32.000Z",
       "topics": [
         "nederlands-elftal"
       ],
       "primaryTopic": "nederlands-elftal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/11/09/0d295b26e7876bad9f66caff2afcca87d6893bb1.png?width=1200"
+      "imageUrl": "https://prod-img.telegraaf.nl/public/incoming/4m5vn4-anp-579214113.jpg/alternates/BASE_SIXTEEN_NINE/ANP-579214113.jpg"
     },
     {
-      "id": "vp-6532dcf45512",
-      "title": "Bosz zorgt voor hilariteit met antwoord over PSV-feestje: 'Zuipen!'",
-      "summary": "Peter Bosz heeft vrijdag op de persconferentie op ludieke wijze teruggeblikt op het personeelsfeest van PSV. De oefenmeester genoot zichtbaar van de avond, waarbij zo'n vierhonderd mensen aanwezig waren, en zorgt met zijn antwoord op de vraag wat er op het…",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/videos/2171917/peter-bosz-zorgt-voor-hilariteit-met-verhaal-over-personeelsfeest-psv.html",
-      "publishedAt": "2026-12-19T09:30:00.000Z",
-      "topics": [
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t142641-bosz-grapt-over-kerstborrel-van-psv-zuipen.jpg?width=1200"
-    },
-    {
-      "id": "vp-a588d07a938f",
-      "title": "'Wereldkampioen worden? Ik denk het wel en dat geloof moeten we hebben'",
-      "summary": "Nigel de Jong heeft een bewogen jaar achter de rug bij het Nederlands elftal als directeur topvoetbal. In gesprek met de NOS geeft hij aan dat hij zijn stempel meer wil gaan drukken bij Oranje.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171913/nigel-de-jong-over-bewogen-jaar-bij-het-nederlands-elftal.html",
-      "publishedAt": "2026-12-19T09:22:36.000Z",
+      "id": "nu-sport-c473ea288485",
+      "title": "Gakpo bezorgt Liverpool met twee goals welkome zege op Tottenham Hotspur",
+      "summary": "Cody Gakpo heeft Liverpool zaterdag de zege op Tottenham Hotspur bezorgd in de Premier League. Door twee goals van de Oranje-international wonnen 'The Reds' met 2-1.",
+      "sourceId": "nu-sport",
+      "sourceName": "NU.nl Sport",
+      "url": "https://www.nu.nl/voetbal/6420479/gakpo-bezorgt-liverpool-met-twee-goals-welkome-zege-op-tottenham-hotspur.html",
+      "publishedAt": "2026-12-19T19:24:58.000Z",
       "topics": [
         "nederlands-elftal"
       ],
       "primaryTopic": "nederlands-elftal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/08/24/700ba02121ba3be2e3fdda8c6a5938fcb0ead76a.jpg?width=1200"
+      "imageUrl": "https://images.nu.nl/m/74lx2uvaa1k9_sqr256/596/74/2218/2218/gakpo-bezorgt-liverpool-met-twee-goals-welkome-zege-op-tottenham-hotspur.jpg"
     },
     {
-      "id": "vp-22474e64ef86",
-      "title": "Oosting maakt balans op na eerste seizoenshelft: 'Ik geniet van iedere dag'",
-      "summary": "Joseph Oosting kijkt met een goed gevoel terug op de eerste seizoenshelft van Go Ahead Eagles. De oefenmeester vertelt voor de camera van VoetbalPrimeur dat hij uitstekend op zijn plek zit in Deventer en is tevreden over de koers die de club momenteel vaart.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/videos/2171914/joseph-oosting-blikt-terug-op-eerste-seizoenshelft-go-ahead-eagles.html",
-      "publishedAt": "2026-12-19T09:12:30.000Z",
+      "id": "nos-9438fec56d5a",
+      "title": "AZ sluit jaar af met overwinning bij Excelsior, eerste eredivisiegoal Kovács",
+      "summary": "Na drie wedstrijden zonder zege in de eredivisie heeft AZ het kalenderjaar afgesloten met een overwinning bij Excelsior. Mede dankzij de eerste eredivisiegoal van Bendegúz Kovács werd het 1-3.",
+      "sourceId": "nos",
+      "sourceName": "NOS Voetbal",
+      "url": "https://nos.nl/l/2644677",
+      "publishedAt": "2026-12-19T17:22:42.000Z",
       "topics": [
+        "europa-league",
         "nederlands-voetbal"
       ],
-      "primaryTopic": "nederlands-voetbal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t152950-eerste-seizoenshelft-van-de-eagles-geslaagd-voor-oosting-dat-vind-ik-het-mooiste.jpg?width=1200"
+      "primaryTopic": "europa-league",
+      "imageUrl": "https://images.cdn.nos.nl/3/6/1/F/Q/t/4ukW8Q8u8pxeogYzusVMyr7LipKXtT13qUVwBS1/3x147x3536x1989-1024x576.webp"
     },
     {
       "id": "nos-8075a177bd4c",
@@ -359,63 +491,6 @@
       "imageUrl": "https://images.cdn.nos.nl/5/2/w/Y/i/M/6tmh9aWi6yMqoyLjfNbaEAJ4EEFpsc63rp2EDe7/0x206x4000x2250-1024x576.webp"
     },
     {
-      "id": "vp-3078c67fb390",
-      "title": "Oosting ziet tactische mogelijkheden tegen Ajax: 'Daar zijn we goed in'",
-      "summary": "Joseph Oosting wil dat Go Ahead Eagles met lef aan de bal speelt tegen Ajax. De trainer van de Deventenaren ziet daarbij vooral in de omschakeling kansen voor Go Ahead. Dat vertelt de trainer aan VoetbalPrimeur.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/videos/2171910/oosting-ziet-kansen-voor-go-ahead-tegen-ajax-in-omschakeling.html",
-      "publishedAt": "2026-12-19T09:00:00.000Z",
-      "topics": [
-        "ajax",
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "ajax",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/videofeed/previews/2026-12-18t152400-oosting-ziet-tactische-mogelijkheden-tegen-ajax-daar-zijn-we-goed-in.jpg?width=1200"
-    },
-    {
-      "id": "vp-2f439f2572e8",
-      "title": "De Lange beloond voor geduld bij Marseille: 'Ik was klaar om mezelf te laten zien'",
-      "summary": "Jeffrey de Lange hoopt zich met zijn goede prestaties bij Olympique Marseille in de kijker te spelen bij het Nederlands elftal. De 28-jarige doelman heeft na twee seizoenen als reservekeeper eindelijk zijn kans gegrepen bij de Franse topclub.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171902/jeffrey-de-lange-hoopt-na-doorbraak-bij-marseille-op-oranje-oproep.html",
-      "publishedAt": "2026-12-19T08:35:22.000Z",
-      "topics": [
-        "nederlands-elftal"
-      ],
-      "primaryTopic": "nederlands-elftal",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/12/19/ffe9a3a19930fe045a93efeb4eaa7639ad0e7f24.jpg?width=1200"
-    },
-    {
-      "id": "vp-0221c0db5952",
-      "title": "Oud-Ajacied ziet terugkeer zitten: 'Zou nooit nee zeggen tegen Ajax'",
-      "summary": "Jurgen Ekkelenkamp staat open voor een terugkeer bij Ajax. De 26-jarige middenvelder is uitgegroeid tot een vaste waarde bij het Italiaanse Udinese, maar is zijn jeugdliefde nog niet vergeten.",
-      "sourceId": "vp",
-      "sourceName": "VoetbalPrimeur",
-      "url": "https://www.voetbalprimeur.nl/nieuws/2171891/jurgen-ekkelenkamp-staat-open-voor-terugkeer-bij-ajax.html",
-      "publishedAt": "2026-12-19T08:06:02.000Z",
-      "topics": [
-        "ajax"
-      ],
-      "primaryTopic": "ajax",
-      "imageUrl": "https://webp.vp.cdn.pxr.nl/news/2026/06/03/e1c81e6734f63cf449839ddc45c66e49bccc498b.jpg?width=1200"
-    },
-    {
-      "id": "vi-52afa8863034",
-      "title": "Xavi: 'Nederland heeft geen voetbalprobleem'",
-      "summary": "Bondscoach Xavi Hernández legde in zijn eerste maanden bij het Nederlands elftal meer de nadruk op mentaliteit dan op voetbal. De Spanjaard verklaarde dat in het nieuwe Kerstnummer van VI.",
-      "sourceId": "vi",
-      "sourceName": "Voetbal International",
-      "url": "https://www.vi.nl/nieuws/xavi-nederland-heeft-geen-voetbalprobleem",
-      "publishedAt": "2026-12-19T07:09:39.000Z",
-      "topics": [
-        "nederlands-elftal"
-      ],
-      "primaryTopic": "nederlands-elftal",
-      "imageUrl": "https://webp.vi.cdn.pxr.nl/news/2026/12/16/edfba91c1d4df83d758900959e17e5882d2bc89e.jpg?width=1200"
-    },
-    {
       "id": "telegraaf-6b6f3b0a4384",
       "title": "Peter Bosz volgt Veerman en Saibari vol trots: ’Dat ligt niet aan Joey, maar aan de mensen die over hem praten’",
       "summary": "Peter Bosz stevent met PSV af op het vierde opeenvolgende winterkampioenschap in de Eredivisie, zoals de koppositie halverwege de competitie ook wel wordt aangeduid.",
@@ -429,20 +504,6 @@
       ],
       "primaryTopic": "champions-league",
       "imageUrl": "https://prod-img.telegraaf.nl/public/incoming/ah7vjx-file88y076562yf7v2uw6b/alternates/BASE_SIXTEEN_NINE/file88y076562yf7v2uw6b"
-    },
-    {
-      "id": "nos-f26a6bdf72b3",
-      "title": "De Jong wil na bewogen Oranje-jaar stempel drukken: 'Spelen in geest Cruijff en Van Gaal'",
-      "summary": "Natuurlijk wil Nigel de Jong dat het Nederlands elftal het WK of EK wint. Maar misschien wel net zo belangrijk vindt hij het dat Oranje weer gaat voetballen in de geest van Johan Cruijff, Rinus Michels en Louis van Gaal.",
-      "sourceId": "nos",
-      "sourceName": "NOS Voetbal",
-      "url": "https://nos.nl/l/2644597",
-      "publishedAt": "2026-12-19T05:02:02.000Z",
-      "topics": [
-        "nederlands-elftal"
-      ],
-      "primaryTopic": "nederlands-elftal",
-      "imageUrl": "https://images.cdn.nos.nl/6/A/Y/9/7/u/KdjTSuSe8QTEVJptnKhZi7cb5VYscuuvKWZyK4F/8x313x3984x2241-1024x576.webp"
     },
     {
       "id": "nos-e9897a8a60d2",
@@ -521,95 +582,34 @@
       "imageUrl": "https://prod-img.telegraaf.nl/public/sport/r812fe-nlb-211557065.jpg/alternates/BASE_SIXTEEN_NINE/NLB-211557065.jpg"
     },
     {
-      "id": "nu-sport-9b6e750c8891",
-      "title": "Marseille mag dit seizoen geen fans meer meenemen in Europa na nieuwe rellen",
-      "summary": "Olympique Marseille mag voor de rest van dit Europese seizoen geen uitfans meer meenemen. Aanleiding daarvoor zijn rellen voor de Europa League-wedstrijd tegen Levski Sofia in november.",
-      "sourceId": "nu-sport",
-      "sourceName": "NU.nl Sport",
-      "url": "https://www.nu.nl/voetbal/6420368/marseille-mag-dit-seizoen-geen-fans-meer-meenemen-in-europa-na-nieuwe-rellen.html",
-      "publishedAt": "2026-12-18T15:47:50.000Z",
-      "topics": [
-        "europa-league"
-      ],
-      "primaryTopic": "europa-league",
-      "imageUrl": "https://images.nu.nl/m/hn9xakcax2xj_sqr256/423/2/2152/2152/marseille-mag-dit-seizoen-geen-fans-meer-meenemen-in-europa-na-nieuwe-rellen.jpg"
-    },
-    {
-      "id": "nu-sport-e2d068c3fb17",
-      "title": "Ajacied Tolu biedt excuses aan voor rode kaart tegen Getafe: 'Ik schaam me diep'",
-      "summary": "Tolu Arokodare heeft vrijdag zijn excuses aangeboden voor zijn rode kaart in de verloren Conference League-wedstrijd tegen Getafe. De Ajacied zegt dat hij zich schaamt voor zijn actie en ervan baalt dat hij zijn team heeft benadeeld.",
-      "sourceId": "nu-sport",
-      "sourceName": "NU.nl Sport",
-      "url": "https://www.nu.nl/voetbal/6420345/ajacied-tolu-biedt-excuses-aan-voor-rode-kaart-tegen-getafe-ik-schaam-me-diep.html",
-      "publishedAt": "2026-12-18T12:50:02.000Z",
+      "id": "ad-b2f4f89b114b",
+      "title": "Ajax-spits Tolu ‘schaamt zich diep’ na oliedomme rode kaart: ‘Mijn emoties namen de overhand’",
+      "summary": "Ajax-spits Tolu heeft gereageerd op de rode kaart die hij binnen vijf minuten kreeg in het Conference League-duel met Getafe (1-2). Hij werd van het veld gestuurd na een slaande beweging. ‘Ik schaam me diep voor mijn acties.’",
+      "sourceId": "ad",
+      "sourceName": "AD Voetbal",
+      "url": "https://www.ad.nl/voetbal/ajax-spits-tolu-schaamt-zich-diep-na-oliedomme-rode-kaart-mijn-emoties-namen-de-overhand~a871ca2f/",
+      "publishedAt": "2026-12-18T12:44:00.000Z",
       "topics": [
         "ajax",
         "conference-league"
       ],
       "primaryTopic": "ajax",
-      "imageUrl": "https://images.nu.nl/m/tl0x33aalwdq_sqr256/129/0/4128/4128/ajacied-tolu-biedt-excuses-aan-voor-rode-kaart-tegen-getafe-ik-schaam-me-diep.jpg"
+      "imageUrl": "https://images.ad.nl/MjM2YWM0NTQzYTI3MWY0ZWMyNWMvZGlvLzI4MTQ2MzEzNC9maXQtd2lkdGgvNDAw/tolu-281463103-getty-images"
     },
     {
-      "id": "nos-a117245a8ae7",
-      "title": "Twente als eerste Nederlandse club bij eerste acht in Europa: 'Enorme ontwikkeling'",
-      "summary": "Er is in ieder geval één Nederlandse club die zich tot en met maart verzekerd weet van Europees voetbal. Gisteravond won FC Twente van Kairat Almaty en omdat ook andere resultaten meezaten, eindigden de Tukkers daarmee als achtste in de competitiefase van de…",
-      "sourceId": "nos",
-      "sourceName": "NOS Voetbal",
-      "url": "https://nos.nl/l/2644483",
-      "publishedAt": "2026-12-18T10:00:26.000Z",
-      "topics": [
-        "europa-league",
-        "conference-league",
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "europa-league",
-      "imageUrl": "https://images.cdn.nos.nl/1/C/r/i/A/v/tpkJEjBhLB3kakAE91uxCRywWX7JB4FwJHf9CBp/5x85x2240x1260-1024x576.webp"
-    },
-    {
-      "id": "nos-ec25a95bc80c",
-      "title": "Buijs, Veldman of Schreuder? 'Feyenoord-directeur Rigaux kijkt verder dan eredivisie'",
-      "summary": "Pas een half jaar is Dévy Rigaux werkzaam bij Feyenoord als technisch directeur. Toch moet hij binnenkort bepalen wie de derde trainer sinds zijn aantreden wordt bij de Rotterdammers.",
-      "sourceId": "nos",
-      "sourceName": "NOS Voetbal",
-      "url": "https://nos.nl/l/2644439",
-      "publishedAt": "2026-12-18T05:11:32.000Z",
-      "topics": [
-        "champions-league",
-        "nederlands-voetbal"
-      ],
-      "primaryTopic": "champions-league",
-      "imageUrl": "https://images.cdn.nos.nl/8/A/d/s/E/z/eT4Y33m3EHoicBAvPLurRm2WKEJZD51NBkh6Wy2/5x158x3872x2178-1024x576.webp"
-    },
-    {
-      "id": "nos-62780fe13ce3",
-      "title": "Tiental Ajax verliest in slotfase van Getafe en moet tussenronde Conference League spelen",
-      "summary": "Ajax is er niet in geslaagd zich rechtstreeks te plaatsten voor de achtste finales van de Conference League. De Amsterdammers, die na rood voor Tolu Arokodare bijna de hele wedstrijd met tien man afwerkten, stonden tegen Getafe tot tien minuten voor tijd nog…",
-      "sourceId": "nos",
-      "sourceName": "NOS Voetbal",
-      "url": "https://nos.nl/l/2644430",
-      "publishedAt": "2026-12-17T22:00:33.000Z",
-      "topics": [
-        "ajax",
-        "europa-league",
-        "conference-league"
-      ],
-      "primaryTopic": "ajax",
-      "imageUrl": "https://images.cdn.nos.nl/4/C/Z/7/s/Y/oAoGdPpEERpCfwWGZR4jk2ktSxD6Wb267K6UGDF/8x310x3984x2241-1024x576.webp"
-    },
-    {
-      "id": "telegraaf-bd4b9d32e3d6",
-      "title": "Stuntploeg Excelsior’31 laat NEC zweten, maar Nijmegenaren bereiken wel achtste finales KNVB-beker",
-      "summary": "Een makkie werd het allerminst voor NEC in het bekerduel met Excelsior’31. De Derde Divisie-club uit Rijssen, die in de eerste ronde korte metten had gemaakt met ADO Den Haag, bezorgde de Europa League-deelnemer uit Nijmegen een zware avond maar moest in de…",
+      "id": "telegraaf-0dfe90818a64",
+      "title": "Ajax-spits Tolu diep door het stof na rode kaart tegen Getafe: ’Er is geen excuus voor mijn gedrag’",
+      "summary": "De rode kaart van Tolu Arokodare was donderdagavond na Ajax - Getafe (1-2) in de Conference League onderwerp van gesprek. Een dag later heeft Tolu zijn excuses aangeboden op Instagram.",
       "sourceId": "telegraaf",
       "sourceName": "De Telegraaf",
-      "url": "https://www.telegraaf.nl/sport/voetbal/stuntploeg-excelsior31-laat-nec-zweten-maar-nijmegenaren-bereiken-wel-achtste-finales-knvb-beker/166402411.html",
-      "publishedAt": "2026-12-17T19:37:00.000Z",
+      "url": "https://www.telegraaf.nl/sport/voetbal/ajax-spits-tolu-diep-door-het-stof-na-rode-kaart-tegen-getafe-er-is-geen-excuus-voor-mijn-gedrag/166422834.html",
+      "publishedAt": "2026-12-18T12:28:39.000Z",
       "topics": [
-        "europa-league",
-        "nederlands-voetbal"
+        "ajax",
+        "conference-league"
       ],
-      "primaryTopic": "europa-league",
-      "imageUrl": "https://prod-img.telegraaf.nl/public/sport/t2760q-collage-flexible-20261217.jpg/alternates/BASE_SIXTEEN_NINE/collage-flexible-20261217.jpg"
+      "primaryTopic": "ajax",
+      "imageUrl": "https://prod-img.telegraaf.nl/public/sport/5mro6n-anp-579053039-1.jpg/alternates/BASE_SIXTEEN_NINE/ANP-579053039%201.jpg"
     }
   ],
   "podcastEpisodes": [
@@ -870,42 +870,42 @@
       "name": "NOS Voetbal",
       "kind": "news",
       "ok": true,
-      "itemCount": 18
+      "itemCount": 15
     },
     {
       "id": "vi",
       "name": "Voetbal International",
       "kind": "news",
       "ok": true,
-      "itemCount": 14
+      "itemCount": 16
     },
     {
       "id": "vp",
       "name": "VoetbalPrimeur",
       "kind": "news",
       "ok": true,
-      "itemCount": 22
+      "itemCount": 23
     },
     {
       "id": "ad",
       "name": "AD Voetbal",
       "kind": "news",
       "ok": true,
-      "itemCount": 18
+      "itemCount": 17
     },
     {
       "id": "telegraaf",
       "name": "De Telegraaf",
       "kind": "news",
       "ok": true,
-      "itemCount": 34
+      "itemCount": 33
     },
     {
       "id": "nu-sport",
       "name": "NU.nl Sport",
       "kind": "news",
       "ok": true,
-      "itemCount": 15
+      "itemCount": 10
     },
     {
       "id": "nos-voetbalpodcast",
